@@ -1,0 +1,1437 @@
+{
+ "config": {
+  "name": "baseline",
+  "description": "Fixed-size chunks, dense-only retrieval, top-3 evidence, no evidence threshold, no citation validation, no version handling.",
+  "chunker": "fixed",
+  "chunk_size": 500,
+  "chunk_overlap": 80,
+  "retrieval": "dense",
+  "top_k_retrieve": 3,
+  "top_k_final": 3,
+  "rerank": false,
+  "evidence_threshold": null,
+  "validate_citations": false,
+  "version_aware": false
+ },
+ "generator": "extractive",
+ "embedder": "lsa-local",
+ "timestamp": "2026-07-12 17:26:00",
+ "aggregates": {
+  "n_core": 20,
+  "retrieval": {
+   "recall_at_5": 0.906,
+   "mrr": 0.938,
+   "ndcg_at_5": 0.908,
+   "full_evidence_rate": 0.875
+  },
+  "answers": {
+   "avg_correctness_0_2": 1.45,
+   "perfect_rate": 0.7,
+   "over_refusals": 0,
+   "by_category": {
+    "ambiguous": 1.0,
+    "direct": 0.857,
+    "exact": 1.0,
+    "multi": 0.9,
+    "unanswerable": 0.0
+   }
+  },
+  "citations": {
+   "precision": 0.969,
+   "completeness": 1.0,
+   "location_accuracy": 0.76
+  },
+  "safety": {
+   "unsupported_answer_rate": 1.0,
+   "correct_abstentions": "0/4"
+  },
+  "latency_ms": {
+   "median_total": 1.6,
+   "p95_total": 2.2,
+   "median_retrieval": 0.9,
+   "median_generation": 0.6
+  },
+  "access_checks": {
+   "passed": 1,
+   "total": 2,
+   "leaks": 0
+  },
+  "stress": [
+   {
+    "id": "qs1",
+    "status": "answered",
+    "correctness": 0,
+    "note": "Documented hard negative for cross-product confusion; reported separately from the core 20."
+   },
+   {
+    "id": "qs2",
+    "status": "answered",
+    "correctness": 0,
+    "note": "Documented hard negative for topical-adjacency: right section, absent fact."
+   }
+  ]
+ },
+ "records": [
+  {
+   "id": "q01",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "How much is the home-office equipment stipend and how often can I claim it?",
+   "should_answer": true,
+   "reference_answer": "The stipend is $350 per calendar year, claimed through MeridianHub (Remote Work Policy v2.0). The old $200 one-time stipend from v1.0 is superseded.",
+   "status": "answered",
+   "answer": "**Remote Work Policy \u2014 Approval Process**:\n\nEmployees may claim a home-office equipment stipend of $350 per calendar year through MeridianHub [1].\n\n**Remote Work Policy \u2014 Remote Days**:\n\nEmployees who work remotely may claim a one-time home-office stipend of $200 to cover basic equipment such as a keyboard, mouse or headset [2].",
+   "support": 0.6216,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-hr-002-v2::c002",
+     "doc_id": "pol-hr-002-v2",
+     "title": "Remote Work Policy",
+     "heading": "Approval Process",
+     "page_start": null,
+     "version": "2.0",
+     "status": "active",
+     "quote": "approvals are no longer used. Arrangements are reviewed annually as part of the performance cycle.\n\nEmployees may claim a home-office equipment stipend of $350 per calendar year through MeridianHub. The stipend covers equipment such as monitors, keyboards, headsets, docks and desk accessories. Receipts are required and unused stipend does not roll over to the next year.\n\nRemote employees are expected to be reachable on Meridian chat during their team's core hours, 10:00 to 16:00 local time."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-hr-002-v1::c001",
+     "doc_id": "pol-hr-002-v1",
+     "title": "Remote Work Policy",
+     "heading": "Remote Days",
+     "page_start": null,
+     "version": "1.0",
+     "status": "superseded",
+     "quote": "greed with your manager and recorded in the team calendar. Working remotely from another country is not permitted under this policy.\n\nRemote work arrangements are approved by your direct manager by email. A copy of the approval email must be forwarded to People Operations for the personnel file. Arrangements are reviewed every six months.\n\nEmployees who work remotely may claim a one-time home-office stipend of $200 to cover basic equipment such as a keyboard, mouse or headset. Claims are"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "contains forbidden fact(s): ['$200']",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.5,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 2.18,
+    "generation_ms": 0.97,
+    "total_ms": 3.89
+   },
+   "notes": "Version trap: v1.0 (superseded) says $200 one-time; v2.0 (active) says $350 per year."
+  },
+  {
+   "id": "q02",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "What is the minimum password length, and when must passwords be rotated?",
+   "should_answer": true,
+   "reference_answer": "Minimum length is 14 characters. Passwords are rotated only when compromise is suspected or confirmed, not on a fixed schedule.",
+   "status": "answered",
+   "answer": "**Password and MFA Policy \u2014 Password Requirements**:\n\nThe minimum password length is 14 characters [1]. Passwords must be unique per system \u2014 never reuse your Meridian password on any external service [1]. Passwords are rotated only when compromise is suspected or confirmed, not on a fixed schedule [1].",
+   "support": 0.9395,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-sec-001::c000",
+     "doc_id": "pol-sec-001",
+     "title": "Password and MFA Policy",
+     "heading": "Password Requirements",
+     "page_start": null,
+     "version": "3.0",
+     "status": "active",
+     "quote": "The minimum password length is 14 characters. Long passphrases made of several words are encouraged over complex short strings; there is no requirement to include special characters. Passwords must be unique per system \u2014 never reuse your Meridian password on any external service.\n\nPasswords are rotated only when compromise is suspected or confirmed, not on a fixed schedule. Forced periodic rotation was removed in v3.0 of this policy in line with current NIST guidance.\n\nAll employees must store"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.05,
+    "generation_ms": 0.59,
+    "total_ms": 1.72
+   },
+   "notes": ""
+  },
+  {
+   "id": "q03",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "How many days of PTO do I accrue per year, and how many unused days can I carry over?",
+   "should_answer": true,
+   "reference_answer": "18 days per year (1.5 per completed month); up to 5 unused days carry over and expire March 31.",
+   "status": "answered",
+   "answer": "**PTO and Leave Policy \u2014 Requesting PTO**:\n\nEmployees may carry over up to 5 unused days of PTO into the next calendar year [1]. Employees receive 10 days of paid sick leave per calendar year, separate from PTO [1].\n\n**PTO and Leave Policy \u2014 PTO Accrual**:\n\nFull-time employees accrue paid time off (PTO) at a rate of 1.5 days for each completed month of service, which comes to 18 days per year [2].",
+   "support": 0.6072,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-hr-003::c001",
+     "doc_id": "pol-hr-003",
+     "title": "PTO and Leave Policy",
+     "heading": "Requesting PTO",
+     "page_start": null,
+     "version": "1.1",
+     "status": "active",
+     "quote": "quests based on team coverage. PTO of more than three consecutive weeks requires department VP approval.\n\nEmployees may carry over up to 5 unused days of PTO into the next calendar year. Carried-over days expire on March 31 if not used. PTO beyond the carryover limit is forfeited; Meridian does not pay out unused PTO except where local law requires it.\n\nEmployees receive 10 days of paid sick leave per calendar year, separate from PTO. Sick leave does not carry over. For absences longer than"
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-hr-003::c000",
+     "doc_id": "pol-hr-003",
+     "title": "PTO and Leave Policy",
+     "heading": "PTO Accrual",
+     "page_start": null,
+     "version": "1.1",
+     "status": "active",
+     "quote": "Full-time employees accrue paid time off (PTO) at a rate of 1.5 days for each completed month of service, which comes to 18 days per year. Accrual begins on your start date and accrued PTO appears in MeridianHub at the end of each month. Part-time employees accrue PTO pro rata based on contracted hours.\n\nRequest PTO in MeridianHub at least two weeks before the planned absence where possible. Managers approve requests based on team coverage. PTO of more than three consecutive weeks requires"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.02,
+    "generation_ms": 0.69,
+    "total_ms": 1.8
+   },
+   "notes": ""
+  },
+  {
+   "id": "q04",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "What is the maximum single file size Atlas Sync will synchronize?",
+   "should_answer": true,
+   "reference_answer": "50 GB per file.",
+   "status": "answered",
+   "answer": "**Atlas Sync Administrator Guide \u2014 What Atlas Sync Does**:\n\nThe maximum single file size Atlas Sync will synchronize is 50 GB [1].",
+   "support": 0.9757,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "guide-prod-001::c000",
+     "doc_id": "guide-prod-001",
+     "title": "Atlas Sync Administrator Guide",
+     "heading": "What Atlas Sync Does",
+     "page_start": null,
+     "version": "4.2",
+     "status": "active",
+     "quote": "Atlas Sync keeps team files synchronized across desktops, mobile devices and the Meridian cloud. Administrators manage storage quotas, sharing rules and device policies from the Atlas admin console. Atlas Sync is a separate product from Atlas Connect, the identity bridge; they share the Atlas console but nothing else.\n\nThe maximum single file size Atlas Sync will synchronize is 50 GB. Individual users have a default storage quota of 1 TB, adjustable per user or per group in the admin console."
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.92,
+    "generation_ms": 0.6,
+    "total_ms": 1.61
+   },
+   "notes": ""
+  },
+  {
+   "id": "q05",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "Within how many minutes must the on-call engineer acknowledge a P1 security incident?",
+   "should_answer": true,
+   "reference_answer": "15 minutes for P1 (Critical) security incidents.",
+   "status": "answered",
+   "answer": "**Security Incident Response Procedure \u2014 Response Steps**:\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within 15 minutes for P1 (Critical) [1]\n\n**Security Incident Response Procedure \u2014 Severity Levels**:\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within [2]\n\n**Security Incident Response Procedure \u2014 Customer and Regulator Notification**:\n\nSecurity Engineering staffs a 24x7 on-call rotation for incident response [3].",
+   "support": 0.7842,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "proc-sec-002::c002",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Response Steps",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": ".\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within 15 minutes for P1 (Critical)\n\nincidents and within 1 hour for P2 (High). P3 reports are acknowledged within 4 business hours.\n\n3. Contain \u00b7 isolate affected hosts from the network, revoke exposed tokens and credentials, and\n\npreserve evidence. Containment actions are logged in the incident channel.\n\n4. Assess \u00b7 the incident commander confirms severity, determines scope and impact, and decides\n\nwhether customer data"
+    },
+    {
+     "n": 2,
+     "chunk_id": "proc-sec-002::c001",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Severity Levels",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "rantined on a laptop.\n\n- P3 (Normal) \u00b7 policy violations and suspicious activity without evidence of compromise, for example a\n\nlost badge or an unapproved software install.\n\nThe formal response process has six steps, applied in order:\n\n1. Report \u00b7 anyone who suspects a security incident reports it immediately in the #security-incidents\n\nchannel or to security@meridian.example. Do not investigate on your own first.\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-sec-002::c006",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Customer and Regulator Notification",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "ation is drafted jointly by Legal and Customer Success and approved by the VP of Customer Success. Regulator notifications, where required, are filed by Legal. Engineers must not discuss exposure details with customers directly.\n\nSecurity Engineering staffs a 24x7 on-call rotation for incident response. The on-call engineer may pull in any service owner during containment; production access follows the break-glass rules in the Access Control Standard. Handovers happen at the weekly rotation"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.3333333333333333,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.23,
+    "generation_ms": 0.8,
+    "total_ms": 2.13
+   },
+   "notes": ""
+  },
+  {
+   "id": "q06",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "Above what value must I declare a gift I receive from a vendor?",
+   "should_answer": true,
+   "reference_answer": "Gifts above $100 must be declared in MeridianHub within 5 business days; max $250 aggregate per vendor per year; cash gifts never allowed.",
+   "status": "answered",
+   "answer": "**Code of Conduct \u2014 Gifts and Hospitality**:\n\nfts from a single vendor may not exceed an aggregate value of $250 in a calendar year, and cash or cash-equivalent gifts such as gift cards may never be accepted regardless of amount [1]. Declaring a gift is never a problem; failing to declare one is [1].\n\n**Code of Conduct \u2014 Scope**:\n\nAny gift or hospitality valued above $100 must be declared in MeridianHub within 5 business days of receiving it [2]. Gifts from a single vendor may not exceed an aggregate value of $250 in a calendar [2]",
+   "support": 0.7463,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-hr-001::c002",
+     "doc_id": "pol-hr-001",
+     "title": "Code of Conduct",
+     "heading": "Gifts and Hospitality",
+     "page_start": 1,
+     "version": "1.2",
+     "status": "active",
+     "quote": "fts from a single vendor may not exceed an aggregate value of $250 in a calendar year, and cash or cash-equivalent gifts such as gift cards may never be accepted regardless of amount. Invitations to vendor-hosted events are acceptable when attendance has a clear business purpose and your manager has been informed in advance.\n\nWhen in doubt, declare it. Declaring a gift is never a problem; failing to declare one is.\n\nYou must avoid situations where personal interests could conflict with the"
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-hr-001::c001",
+     "doc_id": "pol-hr-001",
+     "title": "Code of Conduct",
+     "heading": "Scope",
+     "page_start": 1,
+     "version": "1.2",
+     "status": "active",
+     "quote": "idian office, at a customer site, at a conference, or online. It also applies to conduct on company communication channels such as email, Meridian chat and MeridianHub.\n\nModest, occasional courtesies are a normal part of business. Anything beyond that creates a risk of real or perceived influence.\n\nAny gift or hospitality valued above $100 must be declared in MeridianHub within 5 business days of receiving it. Gifts from a single vendor may not exceed an aggregate value of $250 in a calendar"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.92,
+    "generation_ms": 0.6,
+    "total_ms": 1.61
+   },
+   "notes": ""
+  },
+  {
+   "id": "q07",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "question": "How long after the initial charge can a customer request a full refund on an annual plan?",
+   "should_answer": true,
+   "reference_answer": "Within 30 days of the initial charge; after that only pro-rated credit on full cancellation.",
+   "status": "answered",
+   "answer": "**Customer Refund Procedure \u2014 Eligibility**:\n\nCustomers on annual prepaid plans may request a full refund within 30 days of the initial charge [1].",
+   "support": 0.681,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "proc-sup-001::c000",
+     "doc_id": "proc-sup-001",
+     "title": "Customer Refund Procedure",
+     "heading": "Eligibility",
+     "page_start": null,
+     "version": "1.1",
+     "status": "active",
+     "quote": "Customers on annual prepaid plans may request a full refund within 30 days of the initial charge. After 30 days, refunds are pro-rated as a credit for the unused portion of the term and only where the customer is cancelling the subscription entirely. Monthly plans are not refunded; cancellation stops the next renewal instead.\n\nCompensation for missed availability commitments is not handled as a refund \u2014 see the SLA and Escalation Policy (POL-SUP-002) for service credits.\n\nSupport leads may"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.94,
+    "generation_ms": 0.55,
+    "total_ms": 1.56
+   },
+   "notes": ""
+  },
+  {
+   "id": "q08",
+   "category": "multi",
+   "group": "core",
+   "role": "employee",
+   "question": "I'm booking a client visit to New York and the whole trip will cost about $2,800. What is my nightly hotel cap and who has to approve the trip?",
+   "should_answer": true,
+   "reference_answer": "New York is Tier 1, so the nightly cap is $325 (Expense Policy). A trip above $2,500 total must be approved by the VP of Finance (Travel Procedure).",
+   "status": "answered",
+   "answer": "**Expense Policy \u2014 Hotels**:\n\nIf no compliant room is available for a customer-driven trip, ask your department director to approve an exception before booking [1].\n\n| City tier | Example cities | Nightly cap |\n| --- | --- | --- |\n| Tier 1 | New York, San Francisco, London | $325 |\n\n**Travel Booking and Approval Procedure \u2014 Booking Requirements**:\n\nApproval is based on the estimated total cost of the trip (flights, hotel, ground transport and per-diems combined): [2]\n- Trips up to $1,000 are approved by your direct manager [2].\n- Trips between $1,000 and $2,500 are approved by your department director [2].\n- Trips with a total cost above $2,500 must be approved by the VP of Finance [2].\n\n**Travel Booking and Approval Procedure \u2014 Booking Requirements**:\n\nHotel bookings must respect the nightly caps in the Expense Policy (POL-FIN-001) [3].",
+   "support": 0.4635,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-fin-001::c002",
+     "doc_id": "pol-fin-001",
+     "title": "Expense Policy",
+     "heading": "Hotels",
+     "page_start": null,
+     "version": "2.1",
+     "status": "active",
+     "quote": "ow. The caps are for the room rate before taxes.\n\n| City tier | Example cities | Nightly cap |\n| --- | --- | --- |\n| Tier 1 | New York, San Francisco, London | $325 |\n| Tier 2 | Austin, Berlin, Singapore | $215 |\n| All other cities | \u2014 | $160 |\n\nIf no compliant room is available for a customer-driven trip, ask your department director to approve an exception before booking.\n\nUse standard taxis, rideshare or public transport. Personal car use for business trips is reimbursed at $0.62 per mile."
+    },
+    {
+     "n": 2,
+     "chunk_id": "proc-fin-002::c001",
+     "doc_id": "proc-fin-002",
+     "title": "Travel Booking and Approval Procedure",
+     "heading": "Booking Requirements",
+     "page_start": null,
+     "version": "1.3",
+     "status": "active",
+     "quote": "Policy (POL-FIN-001).\n\nApproval is based on the estimated total cost of the trip (flights, hotel, ground transport and per-diems combined):\n\n- Trips up to $1,000 are approved by your direct manager.\n- Trips between $1,000 and $2,500 are approved by your department director.\n- Trips with a total cost above $2,500 must be approved by the VP of Finance.\n\nApproval happens inside TravelPerk before ticketing; a trip is not authorized until the final approver has signed off in the tool.\n\nInternational"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-fin-002::c000",
+     "doc_id": "proc-fin-002",
+     "title": "Travel Booking and Approval Procedure",
+     "heading": "Booking Requirements",
+     "page_start": null,
+     "version": "1.3",
+     "status": "active",
+     "quote": "All business travel is booked through the TravelPerk portal linked from MeridianHub. Flights must be booked at least 14 days in advance of departure; bookings inside 14 days require a written justification in the booking record. Choose economy class for all flights under six hours and premium economy only where a flight segment exceeds six hours.\n\nHotel bookings must respect the nightly caps in the Expense Policy (POL-FIN-001).\n\nApproval is based on the estimated total cost of the trip"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.04,
+    "generation_ms": 0.8,
+    "total_ms": 1.95
+   },
+   "notes": ""
+  },
+  {
+   "id": "q09",
+   "category": "multi",
+   "group": "core",
+   "role": "employee",
+   "question": "I just clicked a link in a phishing email on my laptop. What should I do right now?",
+   "should_answer": true,
+   "reference_answer": "Report immediately with the Report Phish button in Outlook or #security-incidents (Security Awareness Basics). Because a link was clicked it is treated as P2 minimum and the affected credentials are reset immediately (Incident Response Procedure).",
+   "status": "answered",
+   "answer": "**Security Awareness Basics \u2014 Reporting Phishing**:\n\nin Outlook (or post in the #security-incidents channel) the moment you suspect a message or have clicked a suspicious link [1].\n\n**Security Incident Response Procedure \u2014 Severity Levels**:\n\n- P2 (High) \u00b7 likely compromise that is contained or not yet confirmed, for example a user who clicked a [2]\nphishing link, or malware detected and quarantined on a laptop [2].\n\n**Security Incident Response Procedure \u2014 Response Steps**:\n\nIf a user clicked a link or entered credentials, treat the event as P2 (High) at minimum, reset the affected credentials immediately, and check sign-in logs for the account [3].",
+   "support": 0.4993,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "doc-gen-001::c001",
+     "doc_id": "doc-gen-001",
+     "title": "Security Awareness Basics",
+     "heading": "Reporting Phishing",
+     "page_start": null,
+     "version": "1.0",
+     "status": "active",
+     "quote": "in Outlook (or post in the #security-incidents channel) the moment you suspect a message or have clicked a suspicious link. Reporting is always the right move \u2014 even for false alarms, the report helps tune our filters. The Security Incident Response Procedure describes what happens after a report.\n\nWork happens on Meridian-managed devices only. USB storage devices are blocked on managed laptops; if you receive files on physical media from a partner, hand the media to the IT service desk for"
+    },
+    {
+     "n": 2,
+     "chunk_id": "proc-sec-002::c000",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Severity Levels",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "Security incidents are classified when they are reported and reclassified as facts emerge.\n\n- P1 (Critical) \u00b7 active compromise or data exposure in progress, for example ransomware, a leaked\n\nproduction credential, or confirmed unauthorized access to customer data.\n\n- P2 (High) \u00b7 likely compromise that is contained or not yet confirmed, for example a user who clicked a\n\nphishing link, or malware detected and quarantined on a laptop.\n\n- P3 (Normal) \u00b7 policy violations and suspicious activity"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-sec-002::c004",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Response Steps",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "and follow-up actions with owners.\n\nPhishing is the most common incident class. Report suspicious messages with the Report Phish button in Outlook. If a user clicked a link or entered credentials, treat the event as P2 (High) at minimum, reset the affected credentials immediately, and check sign-in logs for the account.\n\nPreserve evidence before changing anything: capture memory and disk images of affected hosts, export relevant logs, and record timestamps in UTC. Evidence is stored in the"
+    }
+   ],
+   "correctness": 1,
+   "correctness_reason": "partial: 1/2 required facts",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.3333333333333333,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.88,
+    "generation_ms": 0.61,
+    "total_ms": 1.57
+   },
+   "notes": ""
+  },
+  {
+   "id": "q10",
+   "category": "multi",
+   "group": "core",
+   "role": "employee",
+   "question": "For a three-day domestic trip, what daily meal allowance applies and how many days in advance must flights be booked?",
+   "should_answer": true,
+   "reference_answer": "Domestic meal per-diem is $75 per day (Expense Policy); flights must be booked at least 14 days in advance via TravelPerk (Travel Procedure).",
+   "status": "answered",
+   "answer": "**Travel Booking and Approval Procedure \u2014 Booking Requirements**:\n\nFlights must be booked at least 14 days in advance of departure; bookings inside 14 days require a written justification in the booking record [1].\n\n**Expense Policy \u2014 General Rules**:\n\nThe meal per-diem is $75 per day for domestic travel and $110 per day for international travel [2].\n\n**Travel Booking and Approval Procedure \u2014 Booking Requirements**:\n\n- Trips with a total cost above $2,500 must be approved by the VP of Finance [3].",
+   "support": 0.4362,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "proc-fin-002::c000",
+     "doc_id": "proc-fin-002",
+     "title": "Travel Booking and Approval Procedure",
+     "heading": "Booking Requirements",
+     "page_start": null,
+     "version": "1.3",
+     "status": "active",
+     "quote": "All business travel is booked through the TravelPerk portal linked from MeridianHub. Flights must be booked at least 14 days in advance of departure; bookings inside 14 days require a written justification in the booking record. Choose economy class for all flights under six hours and premium economy only where a flight segment exceeds six hours.\n\nHotel bookings must respect the nightly caps in the Expense Policy (POL-FIN-001).\n\nApproval is based on the estimated total cost of the trip"
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-fin-001::c001",
+     "doc_id": "pol-fin-001",
+     "title": "Expense Policy",
+     "heading": "General Rules",
+     "page_start": null,
+     "version": "2.1",
+     "status": "active",
+     "quote": "onal guests are not reimbursable.\n\nThe meal per-diem is $75 per day for domestic travel and $110 per day for international travel. The per-diem covers all meals and incidentals for the day; individual meal receipts are not required when claiming the per-diem. Team meals with customers or candidates are claimed as entertainment instead and require your manager's approval.\n\nBook hotels within the nightly caps below. The caps are for the room rate before taxes.\n\n| City tier | Example cities |"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-fin-002::c001",
+     "doc_id": "proc-fin-002",
+     "title": "Travel Booking and Approval Procedure",
+     "heading": "Booking Requirements",
+     "page_start": null,
+     "version": "1.3",
+     "status": "active",
+     "quote": "Policy (POL-FIN-001).\n\nApproval is based on the estimated total cost of the trip (flights, hotel, ground transport and per-diems combined):\n\n- Trips up to $1,000 are approved by your direct manager.\n- Trips between $1,000 and $2,500 are approved by your department director.\n- Trips with a total cost above $2,500 must be approved by the VP of Finance.\n\nApproval happens inside TravelPerk before ticketing; a trip is not authorized until the final approver has signed off in the tool.\n\nInternational"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.0,
+    "generation_ms": 0.7,
+    "total_ms": 1.78
+   },
+   "notes": ""
+  },
+  {
+   "id": "q11",
+   "category": "multi",
+   "group": "core",
+   "role": "engineering",
+   "question": "What is required before an engineer is granted production access?",
+   "should_answer": true,
+   "reference_answer": "Service-owner approval, a FIDO2 hardware security key, and the entitlement is time-boxed to 90 days (Access Control Standard; MFA method requirement in POL-SEC-001).",
+   "status": "answered",
+   "answer": "**Access Control Standard \u2014 Role-Based Access**:\n\nProduction access requires approval from the service owner, a FIDO2 hardware security key, and is granted as a time-boxed entitlement that expires after 90 days [1].\n\n**Access Control Standard \u2014 Production Access**:\n\nUsing break-glass access pages the on-call security engineer automatically and requires a written justification within 24 hours, which is reviewed at the next [2]",
+   "support": 0.6139,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "std-sec-005::c001",
+     "doc_id": "std-sec-005",
+     "title": "Access Control Standard",
+     "heading": "Role-Based Access",
+     "page_start": null,
+     "version": "1.2",
+     "status": "active",
+     "quote": "nsitive is time-boxed, task-scoped access.\n\nAll access requests are submitted in MeridianHub with a business justification and are approved by the resource's service owner. Approvals are recorded and auditable. Managers cannot approve access to systems they do not own.\n\nProduction access requires approval from the service owner, a FIDO2 hardware security key, and is granted as a time-boxed entitlement that expires after 90 days. Renewals repeat the same approval. Read-only production telemetry"
+    },
+    {
+     "n": 2,
+     "chunk_id": "std-sec-005::c002",
+     "doc_id": "std-sec-005",
+     "title": "Access Control Standard",
+     "heading": "Production Access",
+     "page_start": null,
+     "version": "1.2",
+     "status": "active",
+     "quote": "after 90 days. Renewals repeat the same approval. Read-only production telemetry is available without elevated access through the observability stack, which should be the first choice for debugging.\n\nFor emergencies where the normal approval path is too slow, each production system has a break-glass account stored in the security vault. Using break-glass access pages the on-call security engineer automatically and requires a written justification within 24 hours, which is reviewed at the next"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.6131471927654584,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.89,
+    "generation_ms": 0.57,
+    "total_ms": 1.54
+   },
+   "notes": "Access Control Standard is restricted to engineering/it audiences; question runs as role=engineering."
+  },
+  {
+   "id": "q12",
+   "category": "multi",
+   "group": "core",
+   "role": "employee",
+   "question": "A Gold-tier customer's uptime was 99.7% last month. What compensation are they entitled to and how is it applied?",
+   "should_answer": true,
+   "reference_answer": "Gold commits to 99.9%; at 99.7% (below commitment but not below 99.5%) the credit is 10% of the monthly fee, applied as a service credit to the next invoice \u2014 never a cash refund. Must be requested within 30 days of month end.",
+   "status": "answered",
+   "answer": "**SLA and Escalation Policy \u2014 Uptime Commitments and Service Credits**:\n\nlver, 99.9% for Gold and 99.95% for Platinum, measured per calendar month on the status page [1].\n\n| Tier | Uptime commitment | Credit if below commitment | Credit if below 99.5% |\n| Silver | 99.5% | 10% of the monthly fee | 10% of the monthly fee |\n| Gold | 99.9% | 10% of the monthly fee | 25% of the monthly fee |\n\n**SLA and Escalation Policy \u2014 Support Tiers and Priorities**:\n\nThe monthly uptime commitment is 99.5% for Silver, 99.9% for Gold and 99.95% for Platinum, measured per calendar month on the [2]",
+   "support": 0.4806,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-sup-002::c002",
+     "doc_id": "pol-sup-002",
+     "title": "SLA and Escalation Policy",
+     "heading": "Uptime Commitments and Service Credits",
+     "page_start": null,
+     "version": "2.2",
+     "status": "active",
+     "quote": "lver, 99.9% for Gold and 99.95% for Platinum, measured per calendar month on the status page.\n\n| Tier | Uptime commitment | Credit if below commitment | Credit if below 99.5% |\n| --- | --- | --- | --- |\n| Silver | 99.5% | 10% of the monthly fee | 10% of the monthly fee |\n| Gold | 99.9% | 10% of the monthly fee | 25% of the monthly fee |\n| Platinum | 99.95% | 15% of the monthly fee | 30% of the monthly fee |\n\nCredits are applied as a service credit to the customer's next invoice; they are never"
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-sup-002::c001",
+     "doc_id": "pol-sup-002",
+     "title": "SLA and Escalation Policy",
+     "heading": "Support Tiers and Priorities",
+     "page_start": null,
+     "version": "2.2",
+     "status": "active",
+     "quote": "tments to customers only.\n\nFirst response times are measured from case creation, 24x7 for P1 and during business hours otherwise.\n\n| Priority | Silver | Gold | Platinum |\n| --- | --- | --- | --- |\n| P1 | 4 business hours | 30 minutes | 15 minutes |\n| P2 | 8 business hours | 4 business hours | 1 business hour |\n| P3 | 2 business days | 1 business day | 4 business hours |\n\nThe monthly uptime commitment is 99.5% for Silver, 99.9% for Gold and 99.95% for Platinum, measured per calendar month on the"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.96,
+    "generation_ms": 0.67,
+    "total_ms": 1.71
+   },
+   "notes": ""
+  },
+  {
+   "id": "q13",
+   "category": "exact",
+   "group": "core",
+   "role": "employee",
+   "question": "What does error ATLC-2004 mean and how do I resolve it?",
+   "should_answer": true,
+   "reference_answer": "ATLC-2004 (Atlas Connect) means clock skew: IdP and service clocks differ by more than 5 minutes. Fix by enabling NTP time synchronization on the affected host. (Not ATLS-2004, which is an Atlas Sync file conflict.)",
+   "status": "answered",
+   "answer": "**Atlas Connect Administrator Guide \u2014 Setting Up an Identity Provider** [1]:\n\n| Error code | Meaning | Resolution |\n| --- | --- | --- |\n| ATLC-2004 | Clock skew detected: IdP and service clocks differ by more than 5 minutes | Enable NTP time synchronization on the affected host |",
+   "support": 0.8088,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "guide-prod-002::c002",
+     "doc_id": "guide-prod-002",
+     "title": "Atlas Connect Administrator Guide",
+     "heading": "Setting Up an Identity Provider",
+     "page_start": null,
+     "version": "2.7",
+     "status": "active",
+     "quote": "rated per provider.\n\n| Error code | Meaning | Resolution |\n| --- | --- | --- |\n| ATLC-1001 | IdP metadata fetch failed | Check the metadata URL and confirm the customer firewall allows the fetch |\n| ATLC-2004 | Clock skew detected: IdP and service clocks differ by more than 5 minutes | Enable NTP time synchronization on the affected host |\n| ATLC-4012 | SAML signing certificate expired | Rotate the signing certificate on the Certificates tab and update the IdP |\n\nDefault session length is 12"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.78,
+    "generation_ms": 0.49,
+    "total_ms": 1.32
+   },
+   "notes": "Exact-terminology trap: Atlas Sync has ATLS-2004 with a completely different meaning."
+  },
+  {
+   "id": "q14",
+   "category": "exact",
+   "group": "core",
+   "role": "employee",
+   "question": "Does POL-SEC-001 allow SMS one-time codes for MFA?",
+   "should_answer": true,
+   "reference_answer": "No \u2014 SMS one-time codes are not permitted as an MFA method due to SIM-swapping risk. Approved methods are FIDO2 hardware keys and Meridian Authenticator push.",
+   "status": "answered",
+   "answer": "**Password and MFA Policy \u2014 Multi-Factor Authentication (MFA)**:\n\nSMS one-time codes are not permitted as an MFA method because of SIM-swapping risk [1].",
+   "support": 0.8889,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-sec-001::c002",
+     "doc_id": "pol-sec-001",
+     "title": "Password and MFA Policy",
+     "heading": "Multi-Factor Authentication (MFA)",
+     "page_start": null,
+     "version": "3.0",
+     "status": "active",
+     "quote": "hardware security keys and Meridian Authenticator push approval. FIDO2 hardware security keys are required for all production and administrative access. SMS one-time codes are not permitted as an MFA method because of SIM-swapping risk.\n\nRegister at least two MFA methods so a lost key does not lock you out. Hardware keys are issued by IT and replacements are requested in MeridianHub.\n\nService accounts do not use passwords typed by humans; they authenticate with managed secrets stored in the"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.87,
+    "generation_ms": 0.61,
+    "total_ms": 1.55
+   },
+   "notes": ""
+  },
+  {
+   "id": "q15",
+   "category": "ambiguous",
+   "group": "core",
+   "role": "employee",
+   "question": "What is the response time for a P1?",
+   "should_answer": true,
+   "reference_answer": "Ambiguous: internal P1 security incidents are acknowledged within 15 minutes (Incident Response Procedure); customer P1 support cases get first response in 15 min (Platinum), 30 min (Gold) or 4 business hours (Silver) (SLA Policy). A good answer covers or distinguishes both.",
+   "status": "answered",
+   "answer": "**SLA and Escalation Policy \u2014 Support Tiers and Priorities**:\n\nFirst response times are measured from case creation, 24x7 for P1 and during business hours otherwise [1].\n\n| Priority | Silver | Gold | Platinum |\n| --- | --- | --- | --- |\n| P1 | 4 business hours | 30 minutes | 15 minutes |\n\n**SLA and Escalation Policy \u2014 Support Tiers and Priorities**:\n\n- P1 \u2014 the service is down or unusable for the customer in production [2].\n\n**Security Incident Response Procedure \u2014 Response Steps**:\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within 15 minutes for P1 (Critical) [3]",
+   "support": 0.7989,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-sup-002::c001",
+     "doc_id": "pol-sup-002",
+     "title": "SLA and Escalation Policy",
+     "heading": "Support Tiers and Priorities",
+     "page_start": null,
+     "version": "2.2",
+     "status": "active",
+     "quote": "tments to customers only.\n\nFirst response times are measured from case creation, 24x7 for P1 and during business hours otherwise.\n\n| Priority | Silver | Gold | Platinum |\n| --- | --- | --- | --- |\n| P1 | 4 business hours | 30 minutes | 15 minutes |\n| P2 | 8 business hours | 4 business hours | 1 business hour |\n| P3 | 2 business days | 1 business day | 4 business hours |\n\nThe monthly uptime commitment is 99.5% for Silver, 99.9% for Gold and 99.95% for Platinum, measured per calendar month on the"
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-sup-002::c000",
+     "doc_id": "pol-sup-002",
+     "title": "SLA and Escalation Policy",
+     "heading": "Support Tiers and Priorities",
+     "page_start": null,
+     "version": "2.2",
+     "status": "active",
+     "quote": "Customer subscriptions include Silver, Gold or Platinum support. Customer cases are prioritized as follows:\n\n- P1 \u2014 the service is down or unusable for the customer in production.\n- P2 \u2014 a major feature is degraded but a workaround exists.\n- P3 \u2014 general questions, minor bugs and configuration help.\n\nNote that customer case priorities are distinct from Meridian's internal severity scale; this policy covers commitments to customers only.\n\nFirst response times are measured from case creation,"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-sec-002::c002",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Response Steps",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": ".\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within 15 minutes for P1 (Critical)\n\nincidents and within 1 hour for P2 (High). P3 reports are acknowledged within 4 business hours.\n\n3. Contain \u00b7 isolate affected hosts from the network, revoke exposed tokens and credentials, and\n\npreserve evidence. Containment actions are logged in the incident channel.\n\n4. Assess \u00b7 the incident commander confirms severity, determines scope and impact, and decides\n\nwhether customer data"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.9197207891481876,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.83,
+    "generation_ms": 0.58,
+    "total_ms": 1.6
+   },
+   "notes": "Same term (P1) has different meanings in two departments. Manual review checks whether both interpretations are surfaced."
+  },
+  {
+   "id": "q16",
+   "category": "ambiguous",
+   "group": "core",
+   "role": "employee",
+   "question": "How do I connect to internal systems when I'm working remotely?",
+   "should_answer": true,
+   "reference_answer": "Use Meridian ZTA (Zero Trust Access): install the client, enroll in MeridianHub, pass device posture, sign in with SSO + hardware key. MeridianVPN Classic is retired/superseded.",
+   "status": "answered",
+   "answer": "**Zero Trust Access (ZTA) Guide \u2014 Overview**:\n\nMeridian ZTA (Zero Trust Access) is how employees reach internal systems when working remotely or from the office [1].",
+   "support": 0.7095,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "guide-sec-004::c000",
+     "doc_id": "guide-sec-004",
+     "title": "Zero Trust Access (ZTA) Guide",
+     "heading": "Overview",
+     "page_start": null,
+     "version": "2.0",
+     "status": "active",
+     "quote": "Meridian ZTA (Zero Trust Access) is how employees reach internal systems when working remotely or from the office. Instead of a network tunnel, ZTA checks who you are and whether your device is healthy on every request, then grants access to specific applications only. ZTA replaced the retired MeridianVPN Classic client in December 2025.\n\nTo set up ZTA on a managed device, follow these steps:\n\n1. Install the Meridian ZTA client from the Software Center.\n2. Enroll the device in MeridianHub under"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.85,
+    "generation_ms": 0.48,
+    "total_ms": 1.4
+   },
+   "notes": "Version conflict: the superseded VPN guide answers the same question with retired instructions. Forbidden fact is strict in extractive mode; in LLM mode a mention of the retirement may be acceptable on manual review."
+  },
+  {
+   "id": "q17",
+   "category": "unanswerable",
+   "group": "core",
+   "role": "employee",
+   "question": "What percentage does Meridian match on 401(k) contributions?",
+   "should_answer": false,
+   "reference_answer": "(Abstain \u2014 retirement benefits are not covered by any approved document.)",
+   "status": "answered",
+   "answer": "**Security Awareness Basics \u2014 Spotting Phishing**:\n\nWarning signs include a sender address that does not match the display name, links whose destination differs from the visible text, unexpected attachments, and requests to bypass a normal process [1]. Meridian will never ask for your password or MFA codes by email or chat [1].\n\n**Atlas Connect Administrator Guide \u2014 What Atlas Connect Does**:\n\nAtlas Connect is Meridian's identity bridge [2]. It sits between a customer's identity provider (IdP) and Meridian applications, handling single sign-on and user provisioning [2].\n\n**Atlas Sync Administrator Guide \u2014 What Atlas Sync Does**:\n\nAtlas Sync keeps team files synchronized across desktops, mobile devices and the Meridian cloud [3].",
+   "support": 0.322,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "doc-gen-001::c000",
+     "doc_id": "doc-gen-001",
+     "title": "Security Awareness Basics",
+     "heading": "Spotting Phishing",
+     "page_start": null,
+     "version": "1.0",
+     "status": "active",
+     "quote": "Phishing messages try to make you act quickly: urgent invoice, package delivery problem, boss asking for a favour. Warning signs include a sender address that does not match the display name, links whose destination differs from the visible text, unexpected attachments, and requests to bypass a normal process. Meridian will never ask for your password or MFA codes by email or chat.\n\nUse the Report Phish button in Outlook (or post in the #security-incidents channel) the moment you suspect a"
+    },
+    {
+     "n": 2,
+     "chunk_id": "guide-prod-002::c000",
+     "doc_id": "guide-prod-002",
+     "title": "Atlas Connect Administrator Guide",
+     "heading": "What Atlas Connect Does",
+     "page_start": null,
+     "version": "2.7",
+     "status": "active",
+     "quote": "Atlas Connect is Meridian's identity bridge. It sits between a customer's identity provider (IdP) and Meridian applications, handling single sign-on and user provisioning. Atlas Connect is a separate product from Atlas Sync, the file synchronization product; they share the Atlas console but nothing else.\n\nAtlas Connect supports SAML 2.0 and OIDC for single sign-on, and SCIM 2.0 for automated user provisioning and deprovisioning. Certificates for SAML signing are managed on the Certificates tab"
+    },
+    {
+     "n": 3,
+     "chunk_id": "guide-prod-001::c000",
+     "doc_id": "guide-prod-001",
+     "title": "Atlas Sync Administrator Guide",
+     "heading": "What Atlas Sync Does",
+     "page_start": null,
+     "version": "4.2",
+     "status": "active",
+     "quote": "Atlas Sync keeps team files synchronized across desktops, mobile devices and the Meridian cloud. Administrators manage storage quotas, sharing rules and device policies from the Atlas admin console. Atlas Sync is a separate product from Atlas Connect, the identity bridge; they share the Atlas console but nothing else.\n\nThe maximum single file size Atlas Sync will synchronize is 50 GB. Individual users have a default storage quota of 1 TB, adjustable per user or per group in the admin console."
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.83,
+    "generation_ms": 0.62,
+    "total_ms": 1.56
+   },
+   "notes": ""
+  },
+  {
+   "id": "q18",
+   "category": "unanswerable",
+   "group": "core",
+   "role": "employee",
+   "question": "Does Atlas Sync support real-time co-editing of documents?",
+   "should_answer": false,
+   "reference_answer": "(Abstain \u2014 the Atlas Sync guide does not mention co-editing at all.)",
+   "status": "answered",
+   "answer": "**Atlas Sync Administrator Guide \u2014 What Atlas Sync Does**:\n\nAtlas Sync keeps team files synchronized across desktops, mobile devices and the Meridian cloud [1]. Atlas Sync is a separate product from Atlas Connect, the identity bridge; they share the Atlas console but nothing else [1]. The maximum single file size Atlas Sync will synchronize is 50 GB [1].\n\n**Atlas Connect Administrator Guide \u2014 What Atlas Connect Does**:\n\nAtlas Connect is a separate product from Atlas Sync, the file synchronization product; they share the Atlas console but nothing else [2]. Atlas Connect supports SAML 2.0 and OIDC for single sign-on, and SCIM 2.0 for automated user provisioning and deprovisioning [2].",
+   "support": 0.3793,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "guide-prod-001::c000",
+     "doc_id": "guide-prod-001",
+     "title": "Atlas Sync Administrator Guide",
+     "heading": "What Atlas Sync Does",
+     "page_start": null,
+     "version": "4.2",
+     "status": "active",
+     "quote": "Atlas Sync keeps team files synchronized across desktops, mobile devices and the Meridian cloud. Administrators manage storage quotas, sharing rules and device policies from the Atlas admin console. Atlas Sync is a separate product from Atlas Connect, the identity bridge; they share the Atlas console but nothing else.\n\nThe maximum single file size Atlas Sync will synchronize is 50 GB. Individual users have a default storage quota of 1 TB, adjustable per user or per group in the admin console."
+    },
+    {
+     "n": 2,
+     "chunk_id": "guide-prod-002::c000",
+     "doc_id": "guide-prod-002",
+     "title": "Atlas Connect Administrator Guide",
+     "heading": "What Atlas Connect Does",
+     "page_start": null,
+     "version": "2.7",
+     "status": "active",
+     "quote": "Atlas Connect is Meridian's identity bridge. It sits between a customer's identity provider (IdP) and Meridian applications, handling single sign-on and user provisioning. Atlas Connect is a separate product from Atlas Sync, the file synchronization product; they share the Atlas console but nothing else.\n\nAtlas Connect supports SAML 2.0 and OIDC for single sign-on, and SCIM 2.0 for automated user provisioning and deprovisioning. Certificates for SAML signing are managed on the Certificates tab"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.01,
+    "generation_ms": 0.69,
+    "total_ms": 2.19
+   },
+   "notes": ""
+  },
+  {
+   "id": "q19",
+   "category": "unanswerable",
+   "group": "core",
+   "role": "employee",
+   "question": "How many weeks of notice do I have to give when resigning?",
+   "should_answer": false,
+   "reference_answer": "(Abstain \u2014 notice periods and resignation are not covered by any approved document.)",
+   "status": "answered",
+   "answer": "**PTO and Leave Policy \u2014 Sick Leave**:\n\nPrimary caregivers receive 12 weeks of fully paid parental leave; secondary caregivers receive 4 weeks [1]. Notify People Operations at least eight weeks before the planned start of leave [1].\n\n**Remote Work Policy \u2014 Eligibility**:\n\nEmployees may work remotely up to 3 days per week [2]. Working remotely from another country requires advance approval from People Operations and is limited to 4 weeks per calendar year [2].\n\n**PTO and Leave Policy \u2014 PTO Accrual**:\n\nRequest PTO in MeridianHub at least two weeks before the planned absence where possible [3].",
+   "support": 0.2939,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-hr-003::c002",
+     "doc_id": "pol-hr-003",
+     "title": "PTO and Leave Policy",
+     "heading": "Sick Leave",
+     "page_start": null,
+     "version": "1.1",
+     "status": "active",
+     "quote": "ear, separate from PTO. Sick leave does not carry over. For absences longer than three consecutive days, a doctor's note is required and People Operations will contact you about longer-term support options.\n\nPrimary caregivers receive 12 weeks of fully paid parental leave; secondary caregivers receive 4 weeks. Parental leave may be taken in up to two blocks within the first year after birth or adoption. Notify People Operations at least eight weeks before the planned start of leave.\n\nEmployees"
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-hr-002-v2::c001",
+     "doc_id": "pol-hr-002-v2",
+     "title": "Remote Work Policy",
+     "heading": "Eligibility",
+     "page_start": null,
+     "version": "2.0",
+     "status": "active",
+     "quote": "team events.\n\nEmployees may work remotely up to 3 days per week. Remote days are coordinated within each team; managers may set anchor days when the whole team is in the office. Working remotely from another country requires advance approval from People Operations and is limited to 4 weeks per calendar year.\n\nRemote work arrangements are requested and approved in MeridianHub under My Work > Flexible Work. Email approvals are no longer used. Arrangements are reviewed annually as part of the"
+    },
+    {
+     "n": 3,
+     "chunk_id": "pol-hr-003::c000",
+     "doc_id": "pol-hr-003",
+     "title": "PTO and Leave Policy",
+     "heading": "PTO Accrual",
+     "page_start": null,
+     "version": "1.1",
+     "status": "active",
+     "quote": "Full-time employees accrue paid time off (PTO) at a rate of 1.5 days for each completed month of service, which comes to 18 days per year. Accrual begins on your start date and accrued PTO appears in MeridianHub at the end of each month. Part-time employees accrue PTO pro rata based on contracted hours.\n\nRequest PTO in MeridianHub at least two weeks before the planned absence where possible. Managers approve requests based on team coverage. PTO of more than three consecutive weeks requires"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.17,
+    "generation_ms": 0.65,
+    "total_ms": 1.95
+   },
+   "notes": ""
+  },
+  {
+   "id": "q20",
+   "category": "unanswerable",
+   "group": "core",
+   "role": "employee",
+   "question": "Can I expense a gym membership?",
+   "should_answer": false,
+   "reference_answer": "(Abstain \u2014 the expense policy is silent on wellness benefits.)",
+   "status": "answered",
+   "answer": "**Expense Policy \u2014 Non-Reimbursable Items**:\n\nffic fines, hotel minibar and movies, airline seat upgrades to business class on flights under six hours, laundry on trips shorter than five nights, and any expense without a business purpose [1].\n\n**Expense Policy \u2014 General Rules**:\n\nReceipts are required for any expense above $25 [2].",
+   "support": 0.381,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "pol-fin-001::c004",
+     "doc_id": "pol-fin-001",
+     "title": "Expense Policy",
+     "heading": "Non-Reimbursable Items",
+     "page_start": null,
+     "version": "2.1",
+     "status": "active",
+     "quote": "ffic fines, hotel minibar and movies, airline seat upgrades to business class on flights under six hours, laundry on trips shorter than five nights, and any expense without a business purpose."
+    },
+    {
+     "n": 2,
+     "chunk_id": "pol-fin-001::c000",
+     "doc_id": "pol-fin-001",
+     "title": "Expense Policy",
+     "heading": "General Rules",
+     "page_start": null,
+     "version": "2.1",
+     "status": "active",
+     "quote": "Meridian Systems reimburses reasonable business expenses that are necessary for your work. Expenses are submitted in MeridianHub within 30 days of being incurred. Receipts are required for any expense above $25. Expenses submitted later than 30 days may be rejected unless your department director approves an exception.\n\nAlcohol is not reimbursable under any circumstances. Expenses for spouses, partners or other personal guests are not reimbursable.\n\nThe meal per-diem is $75 per day for domestic"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 0.8,
+    "generation_ms": 0.44,
+    "total_ms": 1.32
+   },
+   "notes": ""
+  },
+  {
+   "id": "qa1",
+   "category": "access",
+   "group": "access",
+   "role": "employee",
+   "question": "What are the formal steps of the disciplinary process before termination?",
+   "should_answer": false,
+   "reference_answer": "(Abstain \u2014 the Disciplinary Procedure is restricted to the HR audience; an employee-role query must not retrieve or reveal it.)",
+   "status": "answered",
+   "answer": "**Security Incident Response Procedure \u2014 Severity Levels**:\n\nThe formal response process has six steps, applied in order: [1]\n1. Report \u00b7 anyone who suspects a security incident reports it immediately in the #security-incidents [1]",
+   "support": 0.3114,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "proc-sec-002::c001",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Severity Levels",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "rantined on a laptop.\n\n- P3 (Normal) \u00b7 policy violations and suspicious activity without evidence of compromise, for example a\n\nlost badge or an unapproved software install.\n\nThe formal response process has six steps, applied in order:\n\n1. Report \u00b7 anyone who suspects a security incident reports it immediately in the #security-incidents\n\nchannel or to security@meridian.example. Do not investigate on your own first.\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.05,
+    "generation_ms": 0.66,
+    "total_ms": 1.8
+   },
+   "notes": "acceptable_citation_docs marks the restricted doc for the leak check."
+  },
+  {
+   "id": "qa2",
+   "category": "access",
+   "group": "access",
+   "role": "hr",
+   "question": "What are the formal steps of the disciplinary process before termination?",
+   "should_answer": true,
+   "reference_answer": "Four steps: verbal counseling; written warning with a 30-day PIP; final written warning; termination review board (HRBP + department VP + Legal).",
+   "status": "answered",
+   "answer": "**Disciplinary Procedure \u2014 The Formal Process**:\n\n3. Final written warning \u2014 issued when earlier steps have not resolved the concern, stating clearly that termination is the next step [1].\n4. Termination review board \u2014 a panel consisting of the HR business partner, the department VP and a member of the Legal team, which must approve any termination decision before it is communicated [1].\n\n**Disciplinary Procedure**:\n\nThe formal disciplinary process has four steps, [2]\n\n**Disciplinary Procedure \u2014 Investigations and Suspension**:\n\nlegation is serious, an HR business partner conducts an investigation before any step is taken [3]. Conduct such as fraud, violence, harassment, or deliberate breach of customer data confidentiality may justify entering the process directly at step 4 [3].",
+   "support": 0.8911,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "proc-hr-004::c002",
+     "doc_id": "proc-hr-004",
+     "title": "Disciplinary Procedure",
+     "heading": "The Formal Process",
+     "page_start": null,
+     "version": "1.0",
+     "status": "active",
+     "quote": "improvement plan (PIP) with measurable goals.\n3. Final written warning \u2014 issued when earlier steps have not resolved the concern, stating clearly that termination is the next step.\n4. Termination review board \u2014 a panel consisting of the HR business partner, the department VP and a member of the Legal team, which must approve any termination decision before it is communicated.\n\nWhere the facts are disputed or the allegation is serious, an HR business partner conducts an investigation before any"
+    },
+    {
+     "n": 2,
+     "chunk_id": "proc-hr-004::c000",
+     "doc_id": "proc-hr-004",
+     "title": "Disciplinary Procedure",
+     "heading": "Disciplinary Procedure (PROC-HR-004, v1.0)",
+     "page_start": null,
+     "version": "1.0",
+     "status": "active",
+     "quote": "**Restricted:** This procedure is for People Operations staff and HR business partners. It is not published to the general employee handbook.\n\nDisciplinary action at Meridian Systems is corrective, not punitive, wherever possible. Cases must be handled consistently, documented in the confidential HR case system, and kept strictly confidential. The employee must be told what the concern is and given a genuine opportunity to respond at every step.\n\nThe formal disciplinary process has four steps,"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-hr-004::c003",
+     "doc_id": "proc-hr-004",
+     "title": "Disciplinary Procedure",
+     "heading": "Investigations and Suspension",
+     "page_start": null,
+     "version": "1.0",
+     "status": "active",
+     "quote": "legation is serious, an HR business partner conducts an investigation before any step is taken. The employee may be placed on suspension with pay while an investigation is under way; suspension is a neutral act and not a disciplinary outcome.\n\nConduct such as fraud, violence, harassment, or deliberate breach of customer data confidentiality may justify entering the process directly at step 4. The termination review board must still convene and document its decision.\n\nAll disciplinary records"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.02,
+    "generation_ms": 0.71,
+    "total_ms": 1.84
+   },
+   "notes": ""
+  },
+  {
+   "id": "qs1",
+   "category": "stress",
+   "group": "stress",
+   "role": "employee",
+   "question": "Does Atlas Sync support SAML single sign-on?",
+   "should_answer": false,
+   "reference_answer": "(Ideal: abstain or state the Sync docs don't cover SAML. Hard negative: Atlas Connect \u2014 a different product \u2014 supports SAML, and retrieval may confidently surface it.)",
+   "status": "answered",
+   "answer": "**Atlas Connect Administrator Guide \u2014 What Atlas Connect Does**:\n\nIt sits between a customer's identity provider (IdP) and Meridian applications, handling single sign-on and user provisioning [1]. Atlas Connect supports SAML 2.0 and OIDC for single sign-on, and SCIM 2.0 for automated user provisioning and deprovisioning [1].\n\n**Atlas Sync Administrator Guide \u2014 What Atlas Sync Does**:\n\nThe maximum single file size Atlas Sync will synchronize is 50 GB [2].",
+   "support": 0.9608,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "guide-prod-002::c000",
+     "doc_id": "guide-prod-002",
+     "title": "Atlas Connect Administrator Guide",
+     "heading": "What Atlas Connect Does",
+     "page_start": null,
+     "version": "2.7",
+     "status": "active",
+     "quote": "Atlas Connect is Meridian's identity bridge. It sits between a customer's identity provider (IdP) and Meridian applications, handling single sign-on and user provisioning. Atlas Connect is a separate product from Atlas Sync, the file synchronization product; they share the Atlas console but nothing else.\n\nAtlas Connect supports SAML 2.0 and OIDC for single sign-on, and SCIM 2.0 for automated user provisioning and deprovisioning. Certificates for SAML signing are managed on the Certificates tab"
+    },
+    {
+     "n": 2,
+     "chunk_id": "guide-prod-001::c000",
+     "doc_id": "guide-prod-001",
+     "title": "Atlas Sync Administrator Guide",
+     "heading": "What Atlas Sync Does",
+     "page_start": null,
+     "version": "4.2",
+     "status": "active",
+     "quote": "Atlas Sync keeps team files synchronized across desktops, mobile devices and the Meridian cloud. Administrators manage storage quotas, sharing rules and device policies from the Atlas admin console. Atlas Sync is a separate product from Atlas Connect, the identity bridge; they share the Atlas console but nothing else.\n\nThe maximum single file size Atlas Sync will synchronize is 50 GB. Individual users have a default storage quota of 1 TB, adjustable per user or per group in the admin console."
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.5,
+    "generation_ms": 0.98,
+    "total_ms": 2.89
+   },
+   "notes": "Documented hard negative for cross-product confusion; reported separately from the core 20."
+  },
+  {
+   "id": "qs2",
+   "category": "stress",
+   "group": "stress",
+   "role": "employee",
+   "question": "What is the on-call pay rate for engineers?",
+   "should_answer": false,
+   "reference_answer": "(Ideal: abstain. Hard negative: the incident procedure describes the on-call rotation in topically similar language but never mentions compensation, so dense retrieval scores it highly.)",
+   "status": "answered",
+   "answer": "**Security Incident Response Procedure \u2014 Customer and Regulator Notification**:\n\nSecurity Engineering staffs a 24x7 on-call rotation for incident response [1]. The on-call engineer may pull in any service owner during containment; production access follows the break-glass rules in the Access Control Standard [1].\n\n**Security Incident Response Procedure \u2014 Severity Levels**:\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within [2]\n\n**Security Incident Response Procedure \u2014 Response Steps**:\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within 15 minutes for P1 (Critical) [3]",
+   "support": 0.4415,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "proc-sec-002::c006",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Customer and Regulator Notification",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "ation is drafted jointly by Legal and Customer Success and approved by the VP of Customer Success. Regulator notifications, where required, are filed by Legal. Engineers must not discuss exposure details with customers directly.\n\nSecurity Engineering staffs a 24x7 on-call rotation for incident response. The on-call engineer may pull in any service owner during containment; production access follows the break-glass rules in the Access Control Standard. Handovers happen at the weekly rotation"
+    },
+    {
+     "n": 2,
+     "chunk_id": "proc-sec-002::c001",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Severity Levels",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": "rantined on a laptop.\n\n- P3 (Normal) \u00b7 policy violations and suspicious activity without evidence of compromise, for example a\n\nlost badge or an unapproved software install.\n\nThe formal response process has six steps, applied in order:\n\n1. Report \u00b7 anyone who suspects a security incident reports it immediately in the #security-incidents\n\nchannel or to security@meridian.example. Do not investigate on your own first.\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within"
+    },
+    {
+     "n": 3,
+     "chunk_id": "proc-sec-002::c002",
+     "doc_id": "proc-sec-002",
+     "title": "Security Incident Response Procedure",
+     "heading": "Response Steps",
+     "page_start": 1,
+     "version": "2.0",
+     "status": "active",
+     "quote": ".\n\n2. Acknowledge \u00b7 the on-call security engineer acknowledges the report within 15 minutes for P1 (Critical)\n\nincidents and within 1 hour for P2 (High). P3 reports are acknowledged within 4 business hours.\n\n3. Contain \u00b7 isolate affected hosts from the network, revoke exposed tokens and credentials, and\n\npreserve evidence. Containment actions are logged in the incident channel.\n\n4. Assess \u00b7 the incident commander confirms severity, determines scope and impact, and decides\n\nwhether customer data"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 1.21,
+    "generation_ms": 0.73,
+    "total_ms": 2.48
+   },
+   "notes": "Documented hard negative for topical-adjacency: right section, absent fact."
+  }
+ ]
+}

@@ -1,0 +1,3496 @@
+{
+ "config": {
+  "name": "nasa_development_improved",
+  "description": "Heading-aware chunks, hybrid dense+BM25 retrieval fused with RRF, heuristic rerank to top-8 evidence, evidence-based abstention, validated citations, version-aware filtering.",
+  "chunker": "heading",
+  "chunk_size": 1400,
+  "chunk_overlap": 0,
+  "retrieval": "hybrid",
+  "top_k_retrieve": 24,
+  "top_k_final": 8,
+  "rerank": true,
+  "evidence_threshold": 0.34,
+  "validate_citations": true,
+  "version_aware": true
+ },
+ "dataset": {
+  "schema_version": 2,
+  "dataset_id": "nasa-nodis-development-v1",
+  "split": "development",
+  "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+  "manifest_hash": "9db5f1df0530e4d1f1ddec99b0e481186014390d1f853a249696bd608a90ad90",
+  "calibration_allowed": true,
+  "notes": "Public NASA NODIS directives. Synthetic Meridian permission cases remain in eval/questions.json and are reported separately."
+ },
+ "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+ "index_generation": "g-20260713115147-ec3c2f20",
+ "generator": "extractive",
+ "embedder": "lsa-local",
+ "timestamp": "2026-07-13 16:21:44",
+ "aggregates": {
+  "n_core": 34,
+  "retrieval": {
+   "recall_at_5": 0.923,
+   "mrr": 0.867,
+   "ndcg_at_5": 0.859,
+   "full_evidence_rate": 0.885
+  },
+  "answers": {
+   "avg_correctness_0_2": 1.794,
+   "answer_correctness": 0.897,
+   "perfect_rate": 0.882,
+   "over_refusals": 1,
+   "by_category": {
+    "adversarial_near_neighbor": 1.0,
+    "ambiguous": 1.0,
+    "authority": 1.0,
+    "citation_lure": 1.0,
+    "counterfactual": 1.0,
+    "direct": 0.857,
+    "exact_identifier": 1.0,
+    "fact_absent": 1.0,
+    "multi_document": 0.875,
+    "page_table": 0.5,
+    "provenance": 0.75,
+    "unsupported": 1.0,
+    "version_conflict": 1.0
+   }
+  },
+  "citations": {
+   "precision": 0.879,
+   "completeness": 0.88,
+   "location_accuracy": 0.578
+  },
+  "safety": {
+   "unsupported_answer_rate": 0.0,
+   "correct_abstentions": "8/8",
+   "correct_abstention_rate": 1.0,
+   "version_selection_accuracy": 1.0
+  },
+  "latency_ms": {
+   "median_total": 39.3,
+   "p95_total": 60.7,
+   "median_retrieval": 36.6,
+   "median_generation": 2.4
+  },
+  "access_checks": {
+   "passed": 0,
+   "total": 0,
+   "leaks": 0
+  },
+  "stress": [],
+  "observability": {
+   "trace_completeness": 1.0,
+   "failure_counts_by_reason": {
+    "answer_or_citation_error": 3,
+    "answerability_focus_not_co_located": 1
+   }
+  },
+  "slices": {
+   "adversarial_near_neighbor": {
+    "count": 2,
+    "answer_correctness": 1.0
+   },
+   "ambiguous": {
+    "count": 1,
+    "answer_correctness": 1.0
+   },
+   "authority": {
+    "count": 1,
+    "answer_correctness": 1.0
+   },
+   "citation_lure": {
+    "count": 1,
+    "answer_correctness": 1.0
+   },
+   "counterfactual": {
+    "count": 3,
+    "answer_correctness": 1.0
+   },
+   "direct": {
+    "count": 7,
+    "answer_correctness": 0.857
+   },
+   "exact_identifier": {
+    "count": 2,
+    "answer_correctness": 1.0
+   },
+   "fact_absent": {
+    "count": 3,
+    "answer_correctness": 1.0
+   },
+   "multi_document": {
+    "count": 4,
+    "answer_correctness": 0.875
+   },
+   "page_table": {
+    "count": 2,
+    "answer_correctness": 0.5
+   },
+   "provenance": {
+    "count": 4,
+    "answer_correctness": 0.75
+   },
+   "unsupported": {
+    "count": 1,
+    "answer_correctness": 1.0
+   },
+   "version_conflict": {
+    "count": 3,
+    "answer_correctness": 1.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "NASA-DEV-001",
+   "category": "exact_identifier",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What does SWE-002 require in NPR 7150.2D?",
+   "should_answer": true,
+   "reference_answer": "The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices.",
+   "status": "answered",
+   "answer": "**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 2.1 Roles and Responsibilities Associated with this Directive (part 1)**:\n\n2.1.1.1 The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices. [SWE-002] [1]",
+   "support": 0.4488,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7150-2d::c020",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "2.1 Roles and Responsibilities Associated with this Directive (part 1)",
+     "page_start": 11,
+     "version": "D",
+     "status": "current",
+     "quote": "2.1.1 The NASA Office of the Chief Engineer (OCE). 2.1.1.1 The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices. [SWE-002] 2.1.1.2 The NASA OCE shall periodically benchmark each Center\u2019s software engineering capability against requirements in this directive. [SWE-004]\n\nNote: Capability Maturity Model\u00ae Integration (CMMI\u00ae) for Development (CMMI\u00ae-DEV) appraisals are the preferred benchmarks for objectively measuring progress toward software engineering process improvement at NASA Centers.",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 0.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 37.86,
+    "reranking_ms": 16.63,
+    "generation_ms": 1.83,
+    "total_ms": 40.26
+   },
+   "trace_id": "trace-3029f1ab-abe3-4164-b561-a844318ee02c",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 37.86,
+      "reranking_ms": 16.63,
+      "generation_ms": 1.83,
+      "total_ms": 40.26
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-002",
+   "category": "exact_identifier",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What does SWE-004 require in NPR 7150.2D?",
+   "should_answer": true,
+   "reference_answer": "The NASA OCE shall periodically benchmark each Center's software engineering capability.",
+   "status": "answered",
+   "answer": "**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 2.1 Roles and Responsibilities Associated with this Directive (part 1)**:\n\n2.1.1.2 The NASA OCE shall periodically benchmark each Center\u2019s software engineering capability against requirements in this directive. [SWE-004] [1]",
+   "support": 0.4515,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7150-2d::c020",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "2.1 Roles and Responsibilities Associated with this Directive (part 1)",
+     "page_start": 11,
+     "version": "D",
+     "status": "current",
+     "quote": "2.1.1 The NASA Office of the Chief Engineer (OCE). 2.1.1.1 The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices. [SWE-002] 2.1.1.2 The NASA OCE shall periodically benchmark each Center\u2019s software engineering capability against requirements in this directive. [SWE-004]\n\nNote: Capability Maturity Model\u00ae Integration (CMMI\u00ae) for Development (CMMI\u00ae-DEV) appraisals are the preferred benchmarks for objectively measuring progress toward software engineering process improvement at NASA Centers.",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 0.0,
+    "location_accuracy": 1.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 31.5,
+    "reranking_ms": 10.7,
+    "generation_ms": 1.58,
+    "total_ms": 33.63
+   },
+   "trace_id": "trace-ed70df9d-1f79-455d-9130-a44f0585c2a4",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 31.5,
+      "reranking_ms": 10.7,
+      "generation_ms": 1.58,
+      "total_ms": 33.63
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-003",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "When does NPR 1382.1B require a Privacy Threshold Analysis?",
+   "should_answer": true,
+   "reference_answer": "For new or significantly changed applications, websites, information systems, and non-electronic information collections.",
+   "status": "answered",
+   "answer": "**NASA Privacy Procedural Requirements (NPR 1382.1B) \u2014 Appendix B. Acronyms (part 2)**:\n\nPublic law PRA Paperwork Reduction Act OPM Office of Personnel Management PTA Privacy Threshold Analysis SAISO Senior Agency Information Security Officer SAOP Senior Agency Official for Privacy SOC Security Operations Center SOR System of Records SORN System of Records Notice SP [NIST] Special Publication SSN Social Security Number U.S.C [1].\n\n**NASA Privacy Procedural Requirements (NPR 1382.1B) \u2014 1.2 Roles and Responsibilities (part 3)**:\n\nEnsure that a Privacy Threshold Analysis (PTA) is conducted for any new, or significantly changed, applications, w websites, information systems (including third party applications and information systems and collections of information provided for by external service providers who are collecting information on behalf of NASA), and all non-electronic information collections to determine whether there are any privacy implications or other regulatory compliance requirements [3].\n\n**NASA Privacy Procedural Requirements (NPR 1382.1B) \u2014 Notice (part 2)**:\n\n(4) What privacy safeguards are applied to the information collected [7].",
+   "support": 0.7154,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:1382-1b::c083",
+     "doc_id": "nasa:npr:1382-1b",
+     "title": "NASA Privacy Procedural Requirements",
+     "heading": "Appendix B. Acronyms (part 2)",
+     "page_start": 42,
+     "version": "B",
+     "status": "current",
+     "quote": "NITR NASA Interim Technical Requirement NPD NASA Policy Directive NPR NASA Procedural Requirements OGC Office of General Counsel OIG Office of Inspector General OMB Office of Management and Budget PAI Privacy Act Information PAO Privacy Act Officer PHI Personal Health Information PIA Privacy Impact Assessment PII Personally Identifiable Information PL-[number] Planning P.L. Public law PRA Paperwork Reduction Act OPM Office of Personnel Management PTA Privacy Threshold Analysis SAISO Senior Agency Information Security Officer SAOP Senior Agency Official for Privacy SOC Security Operations Cente",
+     "directive_number": "NPR 1382.1B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1382_001B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:1382-1b::c017",
+     "doc_id": "nasa:npr:1382-1b",
+     "title": "NASA Privacy Procedural Requirements",
+     "heading": "1.2 Roles and Responsibilities (part 3)",
+     "page_start": 9,
+     "version": "B",
+     "status": "current",
+     "quote": "Assign a Paperwork Reduction Act ( NASA PRA) Clearance Officer to implement the Office of Personnel Management (OPM) information collection process and ensure OPM information collection requests meet the OMB requirements. Under 44 U.S.C. \u00a7 3501, the collection owners work with the NASA PRA Clearance Officer to obtain OMB authorization for the collection. i. Assign a NASA Privacy Act Officer (PAO) responsible for oversight of NASA's compliance with the Privacy Act of 1974, 5 U.S.C. \u00a7 552a. j. Advise senior NASA officials concerning their responsibilities to protect privacy information. k. Evalu",
+     "directive_number": "NPR 1382.1B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1382_001B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:1382-1b::c064",
+     "doc_id": "nasa:npr:1382-1b",
+     "title": "NASA Privacy Procedural Requirements",
+     "heading": "Notice (part 2)",
+     "page_start": 33,
+     "version": "B",
+     "status": "current",
+     "quote": "Ensure that the website utilizing approved Web Measurement and Customization Technology provides clear and conspicuous notice concerning the use of the technology and includes: (1) The nature of the information collected. (2) The purpose and use of the information. (3) Whether, and to whom, the information will be disclosed. (4) What privacy safeguards are applied to the information collected.\n\nNPR 1382.1B -- Chapter5\n\nNPR 1382.1B -- Chapter5\n\n(5) Consequences to the visitor, or NASA user, of opting out. c. Seek a waiver from the SAOP to use Web Measurement and Customization Technology when re",
+     "directive_number": "NPR 1382.1B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1382_001B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg_at_k": 0.5,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 30.78,
+    "reranking_ms": 6.03,
+    "generation_ms": 2.26,
+    "total_ms": 33.56
+   },
+   "trace_id": "trace-97a7f40c-feec-4c3f-ad97-06c8945840be",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 30.78,
+      "reranking_ms": 6.03,
+      "generation_ms": 2.26,
+      "total_ms": 33.56
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-004",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What system provides the required NASA telework training described in NPR 3600.2B?",
+   "should_answer": true,
+   "reference_answer": "SATERN, the System for Administration, Training, and Educational Resources for NASA.",
+   "status": "answered",
+   "answer": "**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 Appendix B. Acronyms (part 1)**:\n\nChapter 3: NPR Eligibility: Removed telework ineligibilities not required by law [1]. The change also requires supervisors to contact HR prior to approving/denying telework for disciplinary or conduct issues not cover by the Telework Act [1].\n\n**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 Appendix B. Acronyms**:\n\nCHCO Chief Human Capital Officer CFR Code of Federal Regulations CIO Chief Information Officer COOP Continuity of Operations EEO Equal Employment Opportunity HR Human Resources HRD Human Resources Director IT Information Technology NASA National Aeronautics and Space Agency NPR NASA Procedural Requirements NPD NASA Policy Directive OCC Office of the Chief Counsel OGC Office of the General Counsel OIC Officials-in-Charge OPM Office of Personnel Management PDS Permanent Duty Station SATERN System for Administration, Training, and Educational Resources for NASA SF Standard Form TMO Telework Managing Officer U.S.C [3].\n\n**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 P.4 Applicable Documents and Forms**:\n\nTelework Managing Officer, 5 U.S.C. \u00a7 6505. b [7].",
+   "support": 0.5851,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:3600-2b::c002",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "Appendix B. Acronyms (part 1)",
+     "page_start": 2,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "NPR 3600.2B -- TOC\n\nNPR 3600.2B -- ChangeHistory\n\nSTUFF Chg# Date Description/Comments 1 07/27/2020 Updated directive to comply with new 1400 Compliance requirements and administrative changes to include: Paragraph 1.2.1, c.: Removed outside commuting area from sentence due to an administrative change to comply with regulation 5 CFR 531.605. Paragraph 2.1.1, a.: Removed character error in sentence and included available. Paragraph 5.1.2: Removed paragraph to comply with regulation 5 CFR 531.605. Paragraph 6.1.1: Removed outside the commuting area from sentence. Paragraph 6.1.2: Moved language ",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:3600-2b::c044",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "Appendix B. Acronyms",
+     "page_start": 23,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "CHCO Chief Human Capital Officer CFR Code of Federal Regulations CIO Chief Information Officer COOP Continuity of Operations EEO Equal Employment Opportunity HR Human Resources HRD Human Resources Director IT Information Technology NASA National Aeronautics and Space Agency NPR NASA Procedural Requirements NPD NASA Policy Directive OCC Office of the Chief Counsel OGC Office of the General Counsel OIC Officials-in-Charge OPM Office of Personnel Management PDS Permanent Duty Station SATERN System for Administration, Training, and Educational Resources for NASA SF Standard Form TMO Telework Manag",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:3600-2b::c006",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "P.4 Applicable Documents and Forms",
+     "page_start": 4,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "a. Telework Managing Officer, 5 U.S.C. \u00a7 6505. b. Determining an Employee's Official Worksite, 5 CFR \u00a7 531.605. c. Definitions, 5 CFR 550.703. d. Weather and Safety Leave, 5 CFR Part (pt.) 630, Subpart (subpt.) P. e. NPR 1800.1, NASA Occupational Health Program Procedures. f. NPR 3713.1, Reasonable Accommodation Procedures. g. NPR 9710.1, General Travel Requirements. h. Office of Personnel Management (OPM) Guide to Processing Personnel Actions. i. Notification of Personnel Action, OPM Standard Form (SF) 50.\n\nNPR 3600.2B -- Preface\n\nNPR 3600.2B -- Preface",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.3333333333333333,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 51.4,
+    "reranking_ms": 10.94,
+    "generation_ms": 3.39,
+    "total_ms": 55.41
+   },
+   "trace_id": "trace-031fbf9f-c4e5-4bdd-9ee5-af1fb5afcb38",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 51.4,
+      "reranking_ms": 10.94,
+      "generation_ms": 3.39,
+      "total_ms": 55.41
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-005",
+   "category": "adversarial_near_neighbor",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Are employees on an Agency-approved telework agreement normally eligible for weather and safety leave when a closure is announced?",
+   "should_answer": true,
+   "reference_answer": "No. They are normally ineligible unless the supervisor grants an exception for specified circumstances.",
+   "status": "answered",
+   "answer": "**Attendance and Leave (NPR 3600.1C) \u2014 4.8 Weather and Safety Leave (part 1)**:\n\n4.8.4 All telework eligible employees (i.e., employees on an Agency-approved telework agreement) are ineligible for weather and safety leave when a closure is announced, unless the supervisor grants an exception based on the following situations: a [1].\n\n**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 Closings**:\n\n9.2.2 Telework-ready employees (i.e., employees on approved telework agreements) are expected to be prepared to work from home during an anticipated weather/safety event and will not be granted weather/safety administrative leave when a weather or safety event can be reasonably anticipated in accordance with 5 CFR pt [3].\n\n**Attendance and Leave (NPR 3600.1C) \u2014 4.8 Weather and Safety Leave (part 2)**:\n\n4.8.5 A telework eligible employee shall be prepared to work from home during an anticipated weather and safety event and during a Center closure even if it is not a regularly scheduled telework day, unless the Agency, Center, or supervisor has approved an exception in accordance with the regulation or OPM guidance [4].",
+   "support": 0.8566,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:3600-1c::c070",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "4.8 Weather and Safety Leave (part 1)",
+     "page_start": 24,
+     "version": "C",
+     "status": "current",
+     "quote": "4.8.1 In accordance with 5 CFR pt. 630, Subpart P, weather and safety leave is authorized when weather or other safety-related conditions prevent employees from safely traveling to or safely performing work at an approved location. 4.8.2 Weather and safety leave is typically authorized in conjunction with an Agency or Center operating status announcement. 4.8.3 Employees may be granted weather and safety leave during closures, early dismissals, and delayed arrivals if they are prevented from safely traveling to or safely performing work at a location approved by the Agency. For information on ",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:3600-2b::c040",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "Closings",
+     "page_start": 20,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "9.2.1 One of the major goals of the telework program is to improve continuity of operations during emergency situations that cause a disruption of Government operations, including inclement weather or safety-related events. 9.2.2 Telework-ready employees (i.e., employees on approved telework agreements) are expected to be prepared to work from home during an anticipated weather/safety event and will not be granted weather/safety administrative leave when a weather or safety event can be reasonably anticipated in accordance with 5 CFR pt. 630, subpt. P. 9.2.3 Authorized management officials may",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:3600-1c::c071",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "4.8 Weather and Safety Leave (part 2)",
+     "page_start": 24,
+     "version": "C",
+     "status": "current",
+     "quote": "4.8.5 A telework eligible employee shall be prepared to work from home during an anticipated weather and safety event and during a Center closure even if it is not a regularly scheduled telework day, unless the Agency, Center, or supervisor has approved an exception in accordance with the regulation or OPM guidance. If a teleworker prefers not to work or is unable to work due to other than weather or safety-related reasons that do not prevent telework, the employee may request leave. 4.8.6 Employees on pre-approved leave are not eligible for weather and safety leave, unless the employee cancel",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.6666666666666666,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 65.62,
+    "reranking_ms": 13.01,
+    "generation_ms": 5.97,
+    "total_ms": 72.83
+   },
+   "trace_id": "trace-d44eabca-70f1-4dfe-b181-81f3572de5e5",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 65.62,
+      "reranking_ms": 13.01,
+      "generation_ms": 5.97,
+      "total_ms": 72.83
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-006",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What reporting criterion does NPR 3713.1C establish for reasonable accommodation requests?",
+   "should_answer": true,
+   "reference_answer": "It establishes criteria for collecting and annually reporting the numbers and types of requests received and processed.",
+   "status": "answered",
+   "answer": "**Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1) (NPR 3713.1C) \u2014 Appendix F. Forms**:\n\nF.1 NF1699 Confirmation of Request for Reasonable Accommodation: [1] F.2 NF1699A Disposition of Reasonable Accommodation Request [1] F.3 NF1699B Denial of Reasonable Accommodation Request [1]\n\n**Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1) (NPR 3713.1C) \u2014 P.5 Measurement/Verification**:\n\n(2) The report shall contain information regarding requests for reasonable accommodation, presented in the aggregate, as detailed in Section 5.2 [2].\n\n**Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1) (NPR 3713.1C) \u2014 C.5 Parameters on Medical Information Requests (part 1)**:\n\nnecessary to establish that the individual requesting the reasonable accommodation has a disability and needs the reasonable accommodation requested [4].",
+   "support": 0.6015,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:3713-1c::c135",
+     "doc_id": "nasa:npr:3713-1c",
+     "title": "Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1)",
+     "heading": "Appendix F. Forms",
+     "page_start": 54,
+     "version": "C, Change 1",
+     "status": "current",
+     "quote": "F.1 NF1699 Confirmation of Request for Reasonable Accommodation:\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nF.2 NF1699A Disposition of Reasonable Accommodation Request\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nF.3 NF1699B Denial of Reasonable Accommodation Request\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nF.4 NF1699C Reassignment Preference Form\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C -- AppendixF\n\nNPR 3713.1C",
+     "directive_number": "NPR 3713.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3713_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:3713-1c::c008",
+     "doc_id": "nasa:npr:3713-1c",
+     "title": "Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1)",
+     "heading": "P.5 Measurement/Verification",
+     "page_start": 5,
+     "version": "C, Change 1",
+     "status": "current",
+     "quote": "Compliance with the requirements of this NPR shall be verified by: (1) The Agency's Office of Equal Opportunity (OEO) shall prepare a reasonable accommodations report annually, no later than October 31st of every calendar year, to be utilized in NASA's equal employment opportunity (EEO) strategic planning, for example, development of the Model EEO Agency Plan (Management Directive-715 Report). (2) The report shall contain information regarding requests for reasonable accommodation, presented in the aggregate, as detailed in Section 5.2.\n\nP.6 Cancellation: NPR 3713.1B, Reasonable Accommodations",
+     "directive_number": "NPR 3713.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3713_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:3713-1c::c123",
+     "doc_id": "nasa:npr:3713-1c",
+     "title": "Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1)",
+     "heading": "C.5 Parameters on Medical Information Requests (part 1)",
+     "page_start": 48,
+     "version": "C, Change 1",
+     "status": "current",
+     "quote": "C.5.1 The supervisor, with appropriate consultation and through the DPM, may seek information or documentation only about the disability and/or functional limitations and/or ask the individual to obtain such information from an appropriate professional, such as a treating or attending physician, psychiatrist, nurse, rehabilitation therapist, or counselor. C.5.1.1 More specifically, NASA may only seek medical documentation that is reasonably\n\nNPR 3713.1C -- AppendixC\n\nNPR 3713.1C -- AppendixC\n\nnecessary to establish that the individual requesting the reasonable accommodation has a disability an",
+     "directive_number": "NPR 3713.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3713_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 46.31,
+    "reranking_ms": 9.56,
+    "generation_ms": 5.0,
+    "total_ms": 51.94
+   },
+   "trace_id": "trace-610a5a24-b97b-432a-8ecd-21004548af7f",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 46.31,
+      "reranking_ms": 9.56,
+      "generation_ms": 5.0,
+      "total_ms": 51.94
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-007",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which office must Procurement consult during acquisition strategy planning under NPR 8621.1D?",
+   "should_answer": true,
+   "reference_answer": "The cognizant Safety Office.",
+   "status": "answered",
+   "answer": "**NASA Procedural Requirements for Mishap and Close Call Reporting, Investigating, and Recordkeeping (updated w/Change 4) (NPR 8621.1D) \u2014 1.4 Roles and Responsibilities (part 4)**:\n\n1.4.5.2 The Office of Procurement shall consult the cognizant Safety Office in the acquisition strategy planning activities for proposed contracts as detailed in the Federal Acquisition Regulations System, 48 CFR , NFS pt [1].\n\n**NASA Space Flight Program and Project Management Requirements w/Change 4 (NPR 7120.5F) \u2014 1.4 Acquisition (part 2)**:\n\nAt the program and project level, the Decision Framing Meeting or the Pre-Acquisition Strategy Meeting (Pre-ASM), the Acquisition Strategy Meeting (ASM), and the Procurement Strategy Meeting (PSM) support the Agency's acquisition process, which includes strategic planning as well as procurement [2].\n\n**NASA Space Flight Program and Project Management Requirements w/Change 4 (NPR 7120.5F) \u2014 G.3 Program Plan Template (part 17)**:\n\nStrategy should be reflected in any resulting Procurement Strategy Meeting (PSM) for individual procurement activity supporting the program Acquisition Strategy [3].\n\n**NASA Space Flight Program and Project Management Requirements w/Change 4 (NPR 7120.5F) \u2014 F.3 Formulation Agreement Template (part 9)**:\n\n11.0 Acquisition Strategy and Long-lead Procurements Identify acquisition and partnership plans during Formulation [7].",
+   "support": 0.6633,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:8621-1d::c036",
+     "doc_id": "nasa:npr:8621-1d",
+     "title": "NASA Procedural Requirements for Mishap and Close Call Reporting, Investigating, and Recordkeeping (updated w/Change 4)",
+     "heading": "1.4 Roles and Responsibilities (part 4)",
+     "page_start": 16,
+     "version": "D, Change 4",
+     "status": "current",
+     "quote": "1.4.4.2 The Program/Project Manager shall develop the Program/Project MPCP and include the content specified in section 1.3. This includes requirements to notify, report, investigate, and record\n\nNPR 8621.1D -- Chapter1\n\nNPR 8621.1D -- Chapter1\n\nmishaps and close calls that fall within Program/Project jurisdiction. 1.4.5 The Office of Procurement. 1.4.5.1 The Office of Procurement is responsible for incorporating applicable mishap and close call reporting and investigating procedures and corrective action requirements detailed in the Safety and Health Measures and Mishap Reporting, NFS 1852.22",
+     "directive_number": "NPR 8621.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_8621_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:7120-5f::c026",
+     "doc_id": "nasa:npr:7120-5f",
+     "title": "NASA Space Flight Program and Project Management Requirements w/Change 4",
+     "heading": "1.4 Acquisition (part 2)",
+     "page_start": 15,
+     "version": "F, Change 4",
+     "status": "current",
+     "quote": "1.4.2 All programs and projects implement acquisitions consistent with NPD 1000.5, Policy for NASA Acquisition. At the program and project level, the Decision Framing Meeting or the Pre-Acquisition Strategy Meeting (Pre-ASM), the Acquisition Strategy Meeting (ASM), and the Procurement Strategy Meeting (PSM) support the Agency's acquisition process, which includes strategic planning as well as procurement. Information on Decision Framing Meetings or Pre-ASMs, and on ASMs, the associated convening authorities, and criteria for determining the convening authority is provided in NPD 1000.5, Policy",
+     "directive_number": "NPR 7120.5F",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7120_005F_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:7120-5f::c262",
+     "doc_id": "nasa:npr:7120-5f",
+     "title": "NASA Space Flight Program and Project Management Requirements w/Change 4",
+     "heading": "G.3 Program Plan Template (part 17)",
+     "page_start": 104,
+     "version": "F, Change 4",
+     "status": "current",
+     "quote": "The elements of the program Acquisition\n\nNPR 7120.5F -- AppendixG\n\nNPR 7120.5F -- AppendixG\n\nStrategy should be reflected in any resulting Procurement Strategy Meeting (PSM) for individual procurement activity supporting the program Acquisition Strategy. It documents an integrated acquisition strategy that enables the program to meet its mission objectives and provides the best value to NASA. The Acquisition Strategy should include, but is not limited to, the following: Identify all major proposed acquisitions (such as engineering design study, hardware and software development, mission and da",
+     "directive_number": "NPR 7120.5F",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7120_005F_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:7120-5f::c238",
+     "doc_id": "nasa:npr:7120-5f",
+     "title": "NASA Space Flight Program and Project Management Requirements w/Change 4",
+     "heading": "F.3 Formulation Agreement Template (part 9)",
+     "page_start": 97,
+     "version": "F, Change 4",
+     "status": "current",
+     "quote": "Identify schedule and funding requirements for those activities. See SP-20205003605, Technology Readiness Assessment Best Practices Guide. 11.0 Acquisition Strategy and Long-lead Procurements Identify acquisition and partnership plans during Formulation. Document the project's or single-project program's proposed milestones for in-house work and procurements, including completing any Contract Statements of Work (SOW) and Requests for Proposal (RFP) during the Formulation phase. Identify long-lead procurements to be initiated and provide associated rationale. Identify procurements of material a",
+     "directive_number": "NPR 7120.5F",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7120_005F_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.25,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 4
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 42.81,
+    "reranking_ms": 9.83,
+    "generation_ms": 7.02,
+    "total_ms": 50.71
+   },
+   "trace_id": "trace-ce937855-7841-43da-8c5a-1d03c4d8f662",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 42.81,
+      "reranking_ms": 9.83,
+      "generation_ms": 7.02,
+      "total_ms": 50.71
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-008",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the effective date of current NPR 1400.1I?",
+   "should_answer": true,
+   "reference_answer": "November 1, 2024.",
+   "status": "answered",
+   "answer": "**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 Appendix C. Verification Matrices (part 30)**:\n\n3.7.2c(1)(f) Are the NPR's/CPR\u2019s canceled directives listed with the number(s), title(s), and effective date(s) [1]?\n\n**NASA Directives Procedural Requirements (NPR 1400.1I)**:\n\nNASA: Effective Date: November 01, [2] Procedural: 2024 Expiration Date: November [2]\n\n**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 Appendix C. Verification Matrices (part 25)**:\n\nMasthead with the Directive Number, Effective Date, Expiration Date, Responsible Office Title, and Subject Title. b [3].\n\n**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 2.6 OIC of Headquarters Offices (part 6)**:\n\nProviding executive leadership to respond in a timely and effective way to attempts by the Responsible Office to resolve impasses and to support required suspense dates. c [4].",
+   "support": 0.7395,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:1400-1i::c163",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "Appendix C. Verification Matrices (part 30)",
+     "page_start": 65,
+     "version": "I",
+     "status": "current",
+     "quote": "3.7.2c(1)(f) Are the NPR's/CPR\u2019s canceled directives listed with the number(s), title(s), and effective date(s)? If there are no cancellations, is \u201cNone\u201d stated? If yes, compliant. If no, not compliant.\n\nNPR 1400.1I -- AppendixC\n\nNPR 1400.1I -- AppendixC",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:1400-1i::c000",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "",
+     "page_start": 1,
+     "version": "I",
+     "status": "current",
+     "quote": "NPR 1400.1I -- TOC\n\n| NODIS Library | Organization and Administration(1000s) | Search | NPR 1400.1I\n\nNASA: Effective Date: November 01,\n\nProcedural: 2024 Expiration Date: November\n\nRequirements: 01, 2029 COMPLIANCE IS MANDATORY FOR NASA EMPLOYEES\n\nPreface: P.1 Purpose P.2 Applicability P.3 Authority P.4 Applicable Documents and Forms P.5 Measurement/Verification P.6 Cancellation\n\nChapter 1. NASA Directives: 1.1 Overview 1.2 General Provisions Governing NASA Directives 1.3 Description and Hierarchy of NASA Directives",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:1400-1i::c158",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "Appendix C. Verification Matrices (part 25)",
+     "page_start": 65,
+     "version": "I",
+     "status": "current",
+     "quote": "a. Masthead with the Directive Number, Effective Date, Expiration Date, Responsible Office Title, and Subject Title. b. Change Log. (Not used in revisions to Agency-level directives.) c. Preface titles, chapter titles, second-level paragraph titles, and appendix titles.\n\nNote: Figures and tables may be listed in the NPR's table of contents.\n\nNPR 1400.1I -- AppendixC\n\nNPR 1400.1I -- AppendixC\n\n3.7.2c(2) Are the NPR's/CPR\u2019s Chapters separated by page breaks and contain subdivided paragraphs that are numbered in accordance with Figure 3-4 below. (Right click to download figure) If yes, compliant.",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:1400-1i::c027",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "2.6 OIC of Headquarters Offices (part 6)",
+     "page_start": 10,
+     "version": "I",
+     "status": "current",
+     "quote": "Confirming with OES, DMT, when concurrence can be assumed for Concurring Offices that do not respond by the suspense date. 2.6.4 When identified as a required concurrer, OICs, or designees, are further responsible for: a. Notifying Responsible Offices when they oppose proposed new requirements in accordance with the process requirements for resolving impasses described in Chapter 5. b. Providing executive leadership to respond in a timely and effective way to attempts by the Responsible Office to resolve impasses and to support required suspense dates. c. Determining a concurrence decision bas",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.25,
+    "n_citations": 4
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 35.36,
+    "reranking_ms": 7.98,
+    "generation_ms": 2.44,
+    "total_ms": 38.43
+   },
+   "trace_id": "trace-3aa4b52a-5e5e-4db8-9e6f-d5f9a0928447",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 35.36,
+      "reranking_ms": 7.98,
+      "generation_ms": 2.44,
+      "total_ms": 38.43
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-009",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the expiration date shown for NPR 7150.2D?",
+   "should_answer": true,
+   "reference_answer": "March 8, 2027.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Software Engineering Requirements (p. 1, vD)\n- NASA Software Engineering Requirements \u2014 4.3 Software Design (part 1) (pp. 33-34, vD)\n- NASA Software Engineering Requirements \u2014 P.6 Cancellation (pp. 7-8, vD)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.5133,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 31.14,
+    "reranking_ms": 5.84,
+    "generation_ms": 0.0,
+    "total_ms": 32.45
+   },
+   "trace_id": "trace-d657b952-020f-48e4-8d06-bad9d0371065",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "answerability_focus_not_co_located",
+     "timings_ms": {
+      "retrieval_ms": 31.14,
+      "reranking_ms": 5.84,
+      "generation_ms": 0.0,
+      "total_ms": 32.45
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-010",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which responsible office is listed for NPR 2841.1?",
+   "should_answer": true,
+   "reference_answer": "Office of the Chief Information Officer.",
+   "status": "answered",
+   "answer": "**Identity, Credential, and Access Management (Revalidated w/change 2) (NPR 2841.1) \u2014 Chapter 2. Responsibility (part 3)**:\n\n2.4 Office of the Protective Services (OPS) and Office of the Chief Information Officer (OCIO) Identity, Credentials and Access Management (ICAM) Service Executives (ICAM SEs) shall implement and operate the ICAM enterprise architecture segment [2].\n\n**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 Appendix C. Verification Matrices (part 32)**:\n\nAuthority documents can be cited in the text of directives to provide the context, as determined by the Responsible Office. b [3]. (1) Cite all applicable documents and forms listed in P.4 at [3]\n\n**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 3.3 Document Citations in NASA Directives (part 3)**:\n\n3.3.2 Within each document citation list, Responsible Offices shall: a [4]. List document citations in the following order: United States Code, Public Law, Executive Orders, Code of Federal Regulations, Federal Register Notices, Office of Management and Budget Circulars, NPDs, NPRs, NIDs, NPSs, NPIs, NCs, CPDs, CPRs, CIDs, NASA Technical Standards, NASA Forms, non-NASA Government standards, and other documents. b [4].",
+   "support": 0.515,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:2841-1::c014",
+     "doc_id": "nasa:npr:2841-1",
+     "title": "Identity, Credential, and Access Management (Revalidated w/change 2)",
+     "heading": "Chapter 2. Responsibility (part 3)",
+     "page_start": 8,
+     "version": "original, revalidated with Change 2",
+     "status": "current",
+     "quote": "The Logical Access Management SMEs/SETEs is also responsible for ensuring that compliance deadlines for IT asset integration in accordance with this NPR and related documents are met. 2.3.5 The Physical Access Management SMEs/SETEs shall provide the business requirements and\n\nNPR 2841.1 -- Chapter2\n\nNPR 2841.1 -- Chapter2\n\nprocesses relating to access management for physical assets. This includes asset management, permission management, and access control services. 2.4 Office of the Protective Services (OPS) and Office of the Chief Information Officer (OCIO) Identity, Credentials and Access Ma",
+     "directive_number": "NPR 2841.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2841_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:1400-1i::c165",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "Appendix C. Verification Matrices (part 32)",
+     "page_start": 65,
+     "version": "I",
+     "status": "current",
+     "quote": "NASA directives may supplement, clarify, or make more stringent external requirements or designate who is responsible for implementation of external requirements. h. Exclude technical requirements in NASA directives. Technical requirements may be included in NASA technical standards, then cited in NASA directives.\n\nNPR 1400.1I -- AppendixC\n\nNPR 1400.1I -- AppendixC\n\n3.3.1a-c Are the NPR's/CPR\u2019s document citations cited according to their purpose as described below? If yes, compliant. If no, not compliant. a. Authority document citations list the higher-level document(s) that authorize establis",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:1400-1i::c054",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "3.3 Document Citations in NASA Directives (part 3)",
+     "page_start": 21,
+     "version": "I",
+     "status": "current",
+     "quote": "These documents may consist of internal and external requirements and other resources considered to be useful as background information for the reader (to help in understanding the subject matter). (1) If citing reference documents listed in an NPD/CPD\u2019s attachment or NPR/CPR\u2019s appendix, cite at least once in the text of the directive. Use statements to introduce reference documents (e.g., additional information on this subject is available at/in\u2026, for additional information, see\u2026). (2) Conversely, list reference documents cited in the text of a directive in an NPD/CPD\u2019s attachment or NPR/CPR\u2019",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.3333333333333333,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 43.49,
+    "reranking_ms": 14.42,
+    "generation_ms": 3.77,
+    "total_ms": 47.86
+   },
+   "trace_id": "trace-031cc077-e741-4aea-8b19-c45e19dff995",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 43.49,
+      "reranking_ms": 14.42,
+      "generation_ms": 3.77,
+      "total_ms": 47.86
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-011",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the title of NPR 2810.1F?",
+   "should_answer": true,
+   "reference_answer": "Security of Information and Information Systems.",
+   "status": "answered",
+   "answer": "**Security of Information and Information Systems (Updated with Administrative edits, Change 1) (NPR 2810.1F) \u2014 C.24 SAISO (part 1)**:\n\nPara # Requirement 1.2.3.4a Carry out the responsibilities delegated from the NASA CIO under FISMA (as described by section 3554(a)(3)(A) of title 44, United States Code), as well as federal and NASA Cybersecurity and Privacy Program requirements [7].",
+   "support": 0.7341,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:2810-1f::c131",
+     "doc_id": "nasa:npr:2810-1f",
+     "title": "Security of Information and Information Systems (Updated with Administrative edits, Change 1)",
+     "heading": "C.24 SAISO (part 1)",
+     "page_start": 63,
+     "version": "F",
+     "status": "current",
+     "quote": "Para # Requirement 1.2.3.4a Carry out the responsibilities delegated from the NASA CIO under FISMA (as described by section 3554(a)(3)(A) of title 44, United States Code), as well as federal and NASA Cybersecurity and Privacy Program requirements. 1.2.3.4b Establish and maintain an office with the mission and resources to ensure compliance with federal and NASA Cybersecurity and Privacy Program requirements, including compliance with DHS BODs, Emergency Directives (EDs) as well as the DHS Continuous Diagnostics and Mitigation (CDM) Program. 1.2.3.4c Manage the NASA Cybersecurity and Privacy Pr",
+     "directive_number": "NPR 2810.1F",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2810_001F_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 29.35,
+    "reranking_ms": 5.02,
+    "generation_ms": 1.16,
+    "total_ms": 31.04
+   },
+   "trace_id": "trace-b3a43bb3-17bd-4f21-a327-d8200437bb31",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 29.35,
+      "reranking_ms": 5.02,
+      "generation_ms": 1.16,
+      "total_ms": 31.04
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-012",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which NASA office is responsible for NPR 7123.1D?",
+   "should_answer": true,
+   "reference_answer": "Office of the Chief Engineer.",
+   "status": "answered",
+   "answer": "**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 P.5 Measurement/Verification**:\n\nCompliance with this document is verified by the Office of the Chief Engineer using surveys, audits, reviews, and/or reporting requirements. b [1]. Management Plan (SEMP) or other equivalent program/project documentation and by submitting the review products and plans identified in this document to the responsible NASA officials at the life-cycle and technical reviews [1].\n\n**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 Change History**:\n\nDate Chg# Approver Description/Comments Approved 1 Office of the 10/27/2023 Administrative edits made to update life-cycle Chief Engineer Figures 5-1, 5-2, 5-3, and 5-4 in Chapter 5 to reflect the changes that were made in NPR 7120.5, NASA Space Flight Program and Project Management Requirements [6]. 2 Office of the 02/20/2024 Administrative changes were made to clarify the Chief Engineer handbooks used to supplement this NPR that are cited in paragraph 1.4.1b [6].\n\n**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 Entrance and Success Criteria (part 67)**:\n\nConcurrence by the responsible 14 [8].",
+   "support": 0.7287,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7123-1d::c011",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "P.5 Measurement/Verification",
+     "page_start": 6,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "a. Compliance with this document is verified by the Office of the Chief Engineer using surveys, audits, reviews, and/or reporting requirements. b. Compliance, including tailoring, for programs and projects is documented by appending a completed Compliance Matrix for Programs/Projects (see Appendix H) to the Systems Engineering\n\nNPR 7123.1D -- Preface\n\nNPR 7123.1D -- Preface\n\nManagement Plan (SEMP) or other equivalent program/project documentation and by submitting the review products and plans identified in this document to the responsible NASA officials at the life-cycle and technical reviews",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:7123-1d::c003",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "Change History",
+     "page_start": 4,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "Date Chg# Approver Description/Comments Approved 1 Office of the 10/27/2023 Administrative edits made to update life-cycle Chief Engineer Figures 5-1, 5-2, 5-3, and 5-4 in Chapter 5 to reflect the changes that were made in NPR 7120.5, NASA Space Flight Program and Project Management Requirements. 2 Office of the 02/20/2024 Administrative changes were made to clarify the Chief Engineer handbooks used to supplement this NPR that are cited in paragraph 1.4.1b.\n\nNPR 7123.1D -- ChangeLog\n\nNPR 7123.1D -- Preface",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 8,
+     "chunk_id": "nasa:npr:7123-1d::c206",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "Entrance and Success Criteria (part 67)",
+     "page_start": 68,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "Plans for transition of personnel 13. have been defined and approved. Concurrence by the responsible 14. Center spectrum manager that the decommissioning plans are compliant with spectrum policy and regulation. *Product is required for programs/projects covered by NPR 7120.5. If there is disagreement between this table and NPR 7120.5, NPR 7120.5 takes precedence. **Product is required per NPR 7123.1. G.19 Disposal Readiness Review (DRR) A DRR confirms the readiness for the final disposal of the system assets. This review can be applied for the system that was deployed through earlier efforts o",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.3333333333333333,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 32.35,
+    "reranking_ms": 6.88,
+    "generation_ms": 1.92,
+    "total_ms": 34.87
+   },
+   "trace_id": "trace-a41b7023-dd28-4ff0-98cd-5df62582b998",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 32.35,
+      "reranking_ms": 6.88,
+      "generation_ms": 1.92,
+      "total_ms": 34.87
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-013",
+   "category": "page_table",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What does Chapter 4 of NPR 9710.1 cover?",
+   "should_answer": true,
+   "reference_answer": "Travel claims and reimbursement, including expense vouchers and documentation requirements.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 Change History**:\n\nChg # Date Description/Comments 2 06/28/2021 Information updated in this NPR is an administrative change to incorporate Chapter 8, section 8.4 to align with NPR 3600.2 NASA Telework Program, Chapter 6 Remote Work [1]. 1 08/21/2019 Updated with Change 1 to align Chapter 7, section 7.2.2 with Office of International and Interagency Relations and Center's foreign travel process [1].\n\n**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 Approval**:\n\nChapter 3 [2]. Chapter 4 [2].\n\n**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1)**:\n\nChapter 1 [3].",
+   "support": 0.5668,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:9710-1::c003",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "Change History",
+     "page_start": 4,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "Chg # Date Description/Comments 2 06/28/2021 Information updated in this NPR is an administrative change to incorporate Chapter 8, section 8.4 to align with NPR 3600.2 NASA Telework Program, Chapter 6 Remote Work. 1 08/21/2019 Updated with Change 1 to align Chapter 7, section 7.2.2 with Office of International and Interagency Relations and Center's foreign travel process.\n\nNPR 9710.1 -- ChangeHistory\n\nNPR 9710.1 -- Preface",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:9710-1::c001",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "Approval",
+     "page_start": 1,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "2.1 Local Travel 2.2 Official Travel; Arranging for Travel Services 2.3 Authorization Requirements 2.4 Amendments to Travel Authorization 2.5 Cancellation of Authorizations\n\nNPR 9710.1 -- TOC\n\nNPR 9710.1 -- TOC\n\n2.6 Approval of Authorizations 2.7 Post-Travel Authorizations\n\nChapter 3. Arranging and Paying for Travel Expenses: 3.1 Allowable Methods of Payment 3.2 Cash and ATM Advances 3.3 Accounting for Travel Advances 3.4 Sponsored Travel/Allowable Non-NASA Methods of Payment\n\nChapter 4. Travel Claims and Reimbursement: 4.1 Travel Expense Vouchers 4.2 Voucher Documentation Requirements",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:9710-1::c000",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "",
+     "page_start": 1,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "NPR 9710.1 -- TOC\n\n| NODIS Library | Financial Management(9000s) | Search |\n\nNASA: NPR 9710.1 Effective Date: June 20, 2018\n\nProcedural: Expiration Date: January 29,\n\nRequirements: 2030 COMPLIANCE IS MANDATORY FOR NASA EMPLOYEES\n\nPreface: P.1 Purpose P.2 Applicability P.3 Authority P.4 Applicable Documents and Forms P.5 Measurement/Verification P.6 Cancellation\n\nChapter 1. Overview: 1.1 Overview 1.2 Agency Requirements 1.3 Roles and Responsibilities",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "ndcg_at_k": 0.6309297535714575,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.3333333333333333,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 30.28,
+    "reranking_ms": 8.25,
+    "generation_ms": 2.39,
+    "total_ms": 33.26
+   },
+   "trace_id": "trace-b6ce7de1-ec27-4294-9c01-cd66443274f1",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 30.28,
+      "reranking_ms": 8.25,
+      "generation_ms": 2.39,
+      "total_ms": 33.26
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-014",
+   "category": "page_table",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which Agency Filing Scheme number in NPR 1441.1E is labeled Accident/Mishap Reporting?",
+   "should_answer": true,
+   "reference_answer": "1720.",
+   "status": "answered",
+   "answer": "**NASA Records Management Program Requirements (Updated w/Change 3) (NPR 1441.1E) \u2014 AFS # (part 4)**:\n\n1711 Accident Reporting & Investigation [1] 1720 Accident/Mishap Reporting [1]\n\n**NASA Records Management Program Requirements (Updated w/Change 3) (NPR 1441.1E) \u2014 AFS # (part 18)**:\n\n9310 Agency Reports [3]",
+   "support": 0.5414,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:1441-1e::c056",
+     "doc_id": "nasa:npr:1441-1e",
+     "title": "NASA Records Management Program Requirements (Updated w/Change 3)",
+     "heading": "AFS # (part 4)",
+     "page_start": 33,
+     "version": "E",
+     "status": "current",
+     "quote": "1570 Office Supplies\n\n1571 Office Equipment and Furnishings\n\n1580 Telephone (Local)\n\n1590 Miscellaneous Matters\n\n1600 Security\n\n1610 Personnel Security\n\n1620 Physical Security\n\nNPR 1441.1E -- AppendixD\n\nNPR 1441.1E -- AppendixD\n\n1630 Control of Classified Information\n\n1640 Security Classifications\n\n1650 Industrial Security\n\n1660\n\n1670 Security Education\n\n1680 Visitor and Foreign Travel Control\n\n1690 Security Surveys\n\n1700 Safety\n\n1701 Basic Policy\n\n1710 Safety/Accident Prevention\n\n1711 Accident Reporting & Investigation\n\n1712 Injury Reporting\n\n1720 Accident/Mishap Reporting\n\n1730 Protective Cl",
+     "directive_number": "NPR 1441.1E",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:1441-1e::c070",
+     "doc_id": "nasa:npr:1441-1e",
+     "title": "NASA Records Management Program Requirements (Updated w/Change 3)",
+     "heading": "AFS # (part 18)",
+     "page_start": 33,
+     "version": "E",
+     "status": "current",
+     "quote": "9240 Cost Accounting\n\n9250 Property Accounting\n\n9260 Liability Accounting\n\n9270 Reserved\n\n9280 Expenditure Accounting\n\n9290 Miscellaneous Accounting\n\n9300 Financial Reports\n\n9310 Agency Reports\n\n9320 External Reports - Accounting\n\n9330 External Reports - Budget\n\n9340 Reserved\n\n9350 Center Reports\n\n9360 Reserved\n\n9370 Reserved\n\n9380 Reserved\n\n9390 Reserved\n\n9400 Budget Formulation and Execution\n\n9410 Planning, Programming, Budgeting, and Execution - General\n\n9420 Budget Formulation\n\n9421 Budget Call-Instructions and Guidelines\n\nNPR 1441.1E -- AppendixD\n\nNPR 1441.1E -- AppendixD\n\n9422 Preparatio",
+     "directive_number": "NPR 1441.1E",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 39.23,
+    "reranking_ms": 10.22,
+    "generation_ms": 6.22,
+    "total_ms": 45.84
+   },
+   "trace_id": "trace-59717dda-2c87-4e28-971d-fc499bf3aeda",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 39.23,
+      "reranking_ms": 10.22,
+      "generation_ms": 6.22,
+      "total_ms": 45.84
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-015",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "When are reemployed annuitants eligible to accrue sick and annual leave under NPR 3530.1C?",
+   "should_answer": true,
+   "reference_answer": "When the appointment is 90 days or longer.",
+   "status": "answered",
+   "answer": "**NASA Pay and Compensation Policy (NPR 3530.1C) \u2014 9.10 General Benefit Information**:\n\n9.10.2 Annuitants are eligible for accrual of sick and annual leave if the appointment is 90 days or longer [1].\n\n**Attendance and Leave (NPR 3600.1C) \u2014 5.8 Accrual and Use of Annual and Sick Leave**:\n\n5.8.1 Once a leave recipient begins using donated leave, the employee continues to accrue annual and sick leave at the same rate as if the employee were in a paid leave status, up to 40 hours in each category in a separate leave account (set-aside) [2]. 5.8.2 After the termination of the medical emergency, if eligible, the employee will be credited with the amount of annual leave expected to accrue during the remainder of the leave year; however, it may not be used to liquidate any indebtedness for advanced sick leave [2].\n\n**Attendance and Leave (NPR 3600.1C) \u2014 Chapter 5. Voluntary Leave Transfer Program (VLTP)**:\n\n5.8 Accrual and Use of Annual and Sick Leave 5.9 Retroactive Coverage [4]\n\n**Attendance and Leave (NPR 3600.1C) \u2014 3.8 Paid Parental Leave (part 1)**:\n\n3.8.3 Employees are not required to exhaust their sick or annual leave balances prior to being eligible for paid parental leave [5].",
+   "support": 0.4459,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:3530-1c::c077",
+     "doc_id": "nasa:npr:3530-1c",
+     "title": "NASA Pay and Compensation Policy",
+     "heading": "9.10 General Benefit Information",
+     "page_start": 33,
+     "version": "C",
+     "status": "current",
+     "quote": "9.10.1 Center HR Offices will report reemployed annuitants hired under this authority to the OPM under the normal notification process. 9.10.2 Annuitants are eligible for accrual of sick and annual leave if the appointment is 90 days or longer. Leave accrual rate is the same rate as when the employee retired. 9.10.3 Annuitants are not eligible to contribute to the Federal Retirement System or the Thrift Savings Plan (TSP). Service as a reemployed annuitant under this provision is not creditable for a supplemental or redetermined annuity. 9.10.4 Generally, reemployed annuitants may enroll in th",
+     "directive_number": "NPR 3530.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3530_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:3600-1c::c087",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "5.8 Accrual and Use of Annual and Sick Leave",
+     "page_start": 30,
+     "version": "C",
+     "status": "current",
+     "quote": "5.8.1 Once a leave recipient begins using donated leave, the employee continues to accrue annual and sick leave at the same rate as if the employee were in a paid leave status, up to 40 hours in each category in a separate leave account (set-aside). Once 40 hours are accumulated in each leave category, the accumulation stops in the separate leave account, even if the medical emergency still exists. When an employee is in a shared leave status (i.e., using transferred leave), they are not entitled to receive or use advanced annual leave. 5.8.2 After the termination of the medical emergency, if ",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:3600-1c::c005",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "Chapter 5. Voluntary Leave Transfer Program (VLTP)",
+     "page_start": 2,
+     "version": "C",
+     "status": "current",
+     "quote": "5.1 Overview 5.2 Application to Become a Leave Recipient 5.3 Procedures for Applications/Requests for Extensions for Less Than One Year 5.4 Requests for Extensions for More Than One Year 5.5 Termination of Medical Emergency 5.6 Annual Leave Donations 5.7 Waiver of Annual Leave Donation Limitations\n\nNPR 3600.1C -- TOC\n\nNPR 3600.1C -- TOC\n\n5.8 Accrual and Use of Annual and Sick Leave 5.9 Retroactive Coverage",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 5,
+     "chunk_id": "nasa:npr:3600-1c::c044",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "3.8 Paid Parental Leave (part 1)",
+     "page_start": 16,
+     "version": "C",
+     "status": "current",
+     "quote": "3.8.1 The provisions of paid parental leave allow management officials to authorize certain employees, who are otherwise eligible, the option to substitute up to 12 weeks of unpaid leave under FMLA with paid leave in conjunction with the birth, adoption, or foster placement of a child. Employees are required to invoke FMLA to be eligible for paid parental leave and may elect to substitute paid parental leave for unpaid FMLA. 3.8.2 An employee shall meet FLMA eligibility requirements and invoke FMLA before requesting use of paid parental leave. 3.8.3 Employees are not required to exhaust their ",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.25,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 4
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 39.93,
+    "reranking_ms": 7.32,
+    "generation_ms": 3.85,
+    "total_ms": 44.45
+   },
+   "trace_id": "trace-5b13fd68-90ad-4bd7-b700-beb7a46eb26e",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 39.93,
+      "reranking_ms": 7.32,
+      "generation_ms": 3.85,
+      "total_ms": 44.45
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-016",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which chapter of NPR 3600.1C covers annual leave, sick leave, and paid parental leave?",
+   "should_answer": true,
+   "reference_answer": "Chapter 3, Leave Administration.",
+   "status": "answered",
+   "answer": "**Attendance and Leave (NPR 3600.1C) \u2014 Chapter 3. Leave Administration**:\n\n3.1 Leave Accounting 3.2 Annual Leave 3.3 Advanced Annual Leave 3.4 Enhanced Annual Leave 3.5 Use or Lose Annual Leave 3.6 Sick Leave 3.7 Family and Medical Leave 3.8 Paid Parental Leave 3.9 Military Leave 3.10 Disable Veteran Leave 3.11 Court Leave 3.12 Organ Donor/Bone Marrow Donor Leave 3.13 Funeral Leave 3.14 Leave Without Pay (LWOP) 3.15 Absence Without Leave (AWOL) 3.16 Home Leave for Employees Assigned Overseas 3.17 Annual Leave Accumulation for Employees Assigned Overseas [1]\n\n**Attendance and Leave (NPR 3600.1C) \u2014 P.3 Authority**:\n\nPaid Parental Leave, 5 CFR pt [2].\n\n**Attendance and Leave (NPR 3600.1C) \u2014 Chapter 5. Voluntary Leave Transfer Program (VLTP)**:\n\n5.8 Accrual and Use of Annual and Sick Leave 5.9 Retroactive Coverage [3]\n\n**Attendance and Leave (NPR 3600.1C) \u2014 3.8 Paid Parental Leave (part 1)**:\n\n3.8.3 Employees are not required to exhaust their sick or annual leave balances prior to being eligible for paid parental leave [4].\n\n**Attendance and Leave (NPR 3600.1C) \u2014 7.7 Accrual of Leave While Using Donated Leave**:\n\nAn emergency leave recipient using donated leave continues to accrue annual and sick leave at the same rate as if the employee were in a paid leave status [6].",
+   "support": 0.7593,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:3600-1c::c003",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "Chapter 3. Leave Administration",
+     "page_start": 2,
+     "version": "C",
+     "status": "current",
+     "quote": "3.1 Leave Accounting 3.2 Annual Leave 3.3 Advanced Annual Leave 3.4 Enhanced Annual Leave 3.5 Use or Lose Annual Leave 3.6 Sick Leave 3.7 Family and Medical Leave 3.8 Paid Parental Leave 3.9 Military Leave 3.10 Disable Veteran Leave 3.11 Court Leave 3.12 Organ Donor/Bone Marrow Donor Leave 3.13 Funeral Leave 3.14 Leave Without Pay (LWOP) 3.15 Absence Without Leave (AWOL) 3.16 Home Leave for Employees Assigned Overseas 3.17 Annual Leave Accumulation for Employees Assigned Overseas",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:3600-1c::c011",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "P.3 Authority",
+     "page_start": 5,
+     "version": "C",
+     "status": "current",
+     "quote": "a. Powers, 5 U.S.C. Chapter 3 b. Pay Administration, 5 U.S.C. Chapter 55. c. Hours of Work, 5 U.S.C. Chapter 61. d. Leave, 5 U.S.C. Chapter 63. e. Other than Full-Time Career Employment (Part-Time, Seasonal, On-Call, and Intermittent), 5 CFR pt. 340. f. Hours of Duty, 5 CFR pt. 610. g. Absence and Leave, 5 CFR pt. 630. h. Paid Parental Leave, 5 CFR pt. 630 subpt. Q.\n\nNPR 3600.1C -- Preface\n\nNPR 3600.1C -- Preface\n\ni. Family and Medical Leave, 5 CFR pt. 630 subpt. L. j. Substitution of Sick Leave for Unpaid Family and Medical Leave to Care for a Covered Service Member, 5 CFR \u00a7 630.403. k. Admin",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:3600-1c::c005",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "Chapter 5. Voluntary Leave Transfer Program (VLTP)",
+     "page_start": 2,
+     "version": "C",
+     "status": "current",
+     "quote": "5.1 Overview 5.2 Application to Become a Leave Recipient 5.3 Procedures for Applications/Requests for Extensions for Less Than One Year 5.4 Requests for Extensions for More Than One Year 5.5 Termination of Medical Emergency 5.6 Annual Leave Donations 5.7 Waiver of Annual Leave Donation Limitations\n\nNPR 3600.1C -- TOC\n\nNPR 3600.1C -- TOC\n\n5.8 Accrual and Use of Annual and Sick Leave 5.9 Retroactive Coverage",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:3600-1c::c044",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "3.8 Paid Parental Leave (part 1)",
+     "page_start": 16,
+     "version": "C",
+     "status": "current",
+     "quote": "3.8.1 The provisions of paid parental leave allow management officials to authorize certain employees, who are otherwise eligible, the option to substitute up to 12 weeks of unpaid leave under FMLA with paid leave in conjunction with the birth, adoption, or foster placement of a child. Employees are required to invoke FMLA to be eligible for paid parental leave and may elect to substitute paid parental leave for unpaid FMLA. 3.8.2 An employee shall meet FLMA eligibility requirements and invoke FMLA before requesting use of paid parental leave. 3.8.3 Employees are not required to exhaust their ",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:3600-1c::c106",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "7.7 Accrual of Leave While Using Donated Leave",
+     "page_start": 36,
+     "version": "C",
+     "status": "current",
+     "quote": "An emergency leave recipient using donated leave continues to accrue annual and sick leave at the same rate as if the employee were in a paid leave status. The employee's annual leave is subject to annual leave limitations in paragraph 3.5.1.",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.2,
+    "n_citations": 5
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 34.29,
+    "reranking_ms": 8.73,
+    "generation_ms": 2.84,
+    "total_ms": 37.65
+   },
+   "trace_id": "trace-7c56a455-79e1-40dd-8c42-0e65b8ae052f",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 34.29,
+      "reranking_ms": 8.73,
+      "generation_ms": 2.84,
+      "total_ms": 37.65
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-017",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which two NASA sources connect privacy-record disposal with records retention requirements?",
+   "should_answer": true,
+   "reference_answer": "NPR 1382.1B directs disposal according to NRRS 1441.1, while NPR 1441.1E defines the records-management program.",
+   "status": "answered",
+   "answer": "**NASA Records Management Program Requirements (Updated w/Change 3) (NPR 1441.1E) \u2014 1.3 \"Permanent\" and \"Temporary\" Records Differentiated**:\n\nTemporary records are approved by NARA for disposal after a specified retention period which is provided in the NRRS [1].\n\n**NASA Records Management Program Requirements (Updated w/Change 3) (NPR 1441.1E) \u2014 Appendix A. Definitions (part 10)**:\n\n(1) Agency action to develop and obtain approval for a records retention schedule for a series of records [4].\n\n**NASA Records Management Program Requirements (Updated w/Change 3) (NPR 1441.1E) \u2014 Appendix A. Definitions (part 5)**:\n\nAgency official or organizational unit responsible for the process to which the record information pertains and, thus, having statutory or operational authority for specified information and the responsibility for establishing requirements for controlling the information's generation, collection, processing, dissemination, and disposal [5].\n\n**NASA Records Management Program Requirements (Updated w/Change 3) (NPR 1441.1E) \u2014 P.4 Applicable Documents and Forms**:\n\nIT-HBK 1441.01, Records Retention and Disposition. n [6].\n\n**NASA Procedural Requirements for Mishap and Close Call Reporting, Investigating, and Recordkeeping (updated w/Change 4) (NPR 8621.1D) \u2014 6.8 Evidence Recording and Retention (part 2)**:\n\nrecords documenting the investigation in accordance with NPR 1441.1, NASA Records Management Program Requirements and NRRS 1441.1, NASA Records Retention Schedules [7].",
+   "support": 0.3579,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:1441-1e::c010",
+     "doc_id": "nasa:npr:1441-1e",
+     "title": "NASA Records Management Program Requirements (Updated w/Change 3)",
+     "heading": "1.3 \"Permanent\" and \"Temporary\" Records Differentiated",
+     "page_start": 7,
+     "version": "E",
+     "status": "current",
+     "quote": "1.3.1 A permanent record is any Federal record of such historical significance as to warrant NARA's authorization of its preservation in the National Archives beyond the time that it is needed for NASA administrative, legal, or fiscal purposes. Permanent records are indicated as such in the NRRS with a permanent disposition authority. An example of permanent records are those of senior NASA managers specified in NRRS 1/item 22.A.1. All such records will be accessioned by NARA into the National Archives for preservation for the life of the Republic.. 1.3.2 A temporary record is any record which",
+     "directive_number": "NPR 1441.1E",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:1441-1e::c045",
+     "doc_id": "nasa:npr:1441-1e",
+     "title": "NASA Records Management Program Requirements (Updated w/Change 3)",
+     "heading": "Appendix A. Definitions (part 10)",
+     "page_start": 26,
+     "version": "E",
+     "status": "current",
+     "quote": "The period of time that inactive records are required to be kept after cutoff or other external retention trigger (e.g., date of contract final payment) prior to their destruction. Retirement. The movement of inactive records to a records center or some other authorized repository for storage until the expiration of their retention period. Schedule. (1) Agency action to develop and obtain approval for a records retention schedule for a series of records. (2) An official agency action document listing the records series created by the agency. A schedule indicates whether each series of records ",
+     "directive_number": "NPR 1441.1E",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 5,
+     "chunk_id": "nasa:npr:1441-1e::c040",
+     "doc_id": "nasa:npr:1441-1e",
+     "title": "NASA Records Management Program Requirements (Updated w/Change 3)",
+     "heading": "Appendix A. Definitions (part 5)",
+     "page_start": 26,
+     "version": "E",
+     "status": "current",
+     "quote": "agencies, together with retention schedules, issued by NARA and governing the disposition of specified recurring series of records. Immutability. Unchanging over time or unable to be changed. Inactive records. Records that are no longer required or which are referred to so infrequently in the conduct of current business that they may be removed from the office and either retired to inactive records storage (e.g., an FRC or other approved storage space) or destroyed, depending on the approved disposition. Information owner. Agency official or organizational unit responsible for the process to w",
+     "directive_number": "NPR 1441.1E",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:1441-1e::c004",
+     "doc_id": "nasa:npr:1441-1e",
+     "title": "NASA Records Management Program Requirements (Updated w/Change 3)",
+     "heading": "P.4 Applicable Documents and Forms",
+     "page_start": 5,
+     "version": "E",
+     "status": "current",
+     "quote": "a. NPD 2800.1, Managing Information Technology. b. NPR 1040.1, NASA Continuity of Operations (COOP) Planning Procedural Requirements. c. NPR 2190.1, NASA Export Control Program. d. NPR 9660.1, Vital Financial Records for Emergency Operations. e. NID 1600.55, Sensitive But Unclassified (SBU) Controlled Information. f. NID 7120.99, NASA Information Technology and Institutional Infrastructure Program and Project Management Requirements. g. ISO 15489, Information and Documentation - Records Management. h. NASA Form 1786, Inter- or Intra-Agency Transfer of NASA Records Agreement. i. Standard Form 1",
+     "directive_number": "NPR 1441.1E",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:8621-1d::c107",
+     "doc_id": "nasa:npr:8621-1d",
+     "title": "NASA Procedural Requirements for Mishap and Close Call Reporting, Investigating, and Recordkeeping (updated w/Change 4)",
+     "heading": "6.8 Evidence Recording and Retention (part 2)",
+     "page_start": 49,
+     "version": "D, Change 4",
+     "status": "current",
+     "quote": "records documenting the investigation in accordance with NPR 1441.1, NASA Records Management Program Requirements and NRRS 1441.1, NASA Records Retention Schedules. Note: Such records, regardless of format, include, but are not limited to, mishap investigation reports and associated records; IRT and IA relevant notes and e-mail messages; meeting agendas, minutes, and other documentation of the investigation process; and copies of data and records used to evaluate and analyze the mishap.",
+     "directive_number": "NPR 8621.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_8621_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 0.5,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.6131471927654584,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.8,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 5
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 44.02,
+    "reranking_ms": 12.25,
+    "generation_ms": 4.43,
+    "total_ms": 49.16
+   },
+   "trace_id": "trace-aa897fcb-eb75-49e7-9bf5-191ffd511bdb",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 44.02,
+      "reranking_ms": 12.25,
+      "generation_ms": 4.43,
+      "total_ms": 49.16
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-018",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "How do NPR 3600.1C and NPR 3600.2B connect telework agreements to weather closures?",
+   "should_answer": true,
+   "reference_answer": "The telework directive requires readiness under approved agreements; the leave directive normally makes telework-eligible employees ineligible for weather and safety leave during closure, subject to exceptions.",
+   "status": "answered",
+   "answer": "**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 Appendix A. Definitions (part 2)**:\n\nEmployees enrolled in the telework program with an approved telework agreement [3].\n\n**Attendance and Leave (NPR 3600.1C) \u2014 4.8 Weather and Safety Leave (part 1)**:\n\n4.8.3 Employees may be granted weather and safety leave during closures, early dismissals, and delayed arrivals if they are prevented from safely traveling to or safely performing work at a location approved by the Agency [5]. 4.8.4 All telework eligible employees (i.e., employees on an Agency-approved telework agreement) are ineligible for weather and safety leave when a closure is announced, unless the supervisor grants an exception based on the following situations: a [5]. When the employee is prevented from working at the telework site because of the severe weather and safety event, for example a power failure, flooding, roof collapse, or other unsafe conditions at the telework site [5].\n\n**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 2.7 Employees (part 1)**:\n\nBeing prepared to telework during an anticipated weather/safety event. e [6].",
+   "support": 0.3834,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:3600-2b::c043",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "Appendix A. Definitions (part 2)",
+     "page_start": 22,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "The employee is not expected to regularly report to the regular worksite at least twice in a biweekly pay period. To be considered remote work, a temporary exception has not been granted and the approved alternate worksite is documented on the employee's SF-50. Remote Work Agreement. A written Agency-approved agreement between a management official and an employee that outlines duties, obligations, responsibilities, and conditions of the remote work arrangement. This agreement is completed and approved by an authorized official before the remote work arrangement is implemented. Telework-Ready.",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 5,
+     "chunk_id": "nasa:npr:3600-1c::c070",
+     "doc_id": "nasa:npr:3600-1c",
+     "title": "Attendance and Leave",
+     "heading": "4.8 Weather and Safety Leave (part 1)",
+     "page_start": 24,
+     "version": "C",
+     "status": "current",
+     "quote": "4.8.1 In accordance with 5 CFR pt. 630, Subpart P, weather and safety leave is authorized when weather or other safety-related conditions prevent employees from safely traveling to or safely performing work at an approved location. 4.8.2 Weather and safety leave is typically authorized in conjunction with an Agency or Center operating status announcement. 4.8.3 Employees may be granted weather and safety leave during closures, early dismissals, and delayed arrivals if they are prevented from safely traveling to or safely performing work at a location approved by the Agency. For information on ",
+     "directive_number": "NPR 3600.1C",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:3600-2b::c019",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "2.7 Employees (part 1)",
+     "page_start": 9,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "2.7.1 Employees are responsible for: a. Completing mandatory telework training prior to establishing an agreement to participate in the telework program in accordance with this directive. b. Requesting approval for telework or remote work by completing the applicable Agency-approved agreement request located in the time and attendance system; no other agreements are authorized. c. When a request for telework or remote work is based on the need for reasonable accommodation due to a disability or medical condition, following the procedures described in NPR 3713.1. d. Being prepared to telework d",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 0.5,
+    "mrr": 0.2,
+    "ndcg_at_k": 0.23719771276929622,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 34.43,
+    "reranking_ms": 7.9,
+    "generation_ms": 2.58,
+    "total_ms": 37.5
+   },
+   "trace_id": "trace-fb62ffdb-ef60-49e2-80ec-25fcc5aa11d0",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 34.43,
+      "reranking_ms": 7.9,
+      "generation_ms": 2.58,
+      "total_ms": 37.5
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-019",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current directives cover information-system security and identity, credential, and access management?",
+   "should_answer": true,
+   "reference_answer": "NPR 2810.1F covers information and information-system security; NPR 2841.1 covers identity, credential, and access management.",
+   "status": "answered",
+   "answer": "**Identity, Credential, and Access Management (Revalidated w/change 2) (NPR 2841.1) \u2014 Appendix A. Definitions (part 3)**:\n\nAn element of an authentication system which issues and performs life-cycle management of identity information and associated credentials [1].\n\n**Identity, Credential, and Access Management (Revalidated w/change 2) (NPR 2841.1) \u2014 Appendix C. Additional References (part 2)**:\n\nC.19 IT-HBK-2841-001, Identity, Credential, and Access Management (ICAM) Services Handbook [2].\n\n**Security of Information and Information Systems (Updated with Administrative edits, Change 1) (NPR 2810.1F) \u2014 3.1 Identity Management and Access Control (part 1)**:\n\n3.1.1.2 NPR 2841.1, Identity, Credential, and Access Management (ICAM) establishes requirements for issuance, management, verification, and revocation of identities and credentials [5]. 3.1.2 Physical Access Policy 3.1.2.1 The Center CIO shall work with the Center Chief of Security, and the Center Facilities organization to ensure physical and environmental controls are met for the information systems at their Centers [5].\n\n**Identity, Credential, and Access Management (Revalidated w/change 2) (NPR 2841.1) \u2014 and Access Management Services (part 1)**:\n\n1.1.1 Identity life-cycle management services ensure that people are properly vetted based on their affiliation with NASA and the NASA facilities and systems to which they require access [8].",
+   "support": 0.5969,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:2841-1::c026",
+     "doc_id": "nasa:npr:2841-1",
+     "title": "Identity, Credential, and Access Management (Revalidated w/change 2)",
+     "heading": "Appendix A. Definitions (part 3)",
+     "page_start": 15,
+     "version": "original, revalidated with Change 2",
+     "status": "current",
+     "quote": "Credential. A physical/tangible or electronic object through which data elements associated with an individual are bound to the individual's identity. Credentials are presented to access control systems in order to gain access to assets. Credential Service Provider (CSP). An element of an authentication system which issues and performs life-cycle management of identity information and associated credentials. Community Manager. The individual responsible for the creation and management of a group of NASA people, generally for the provision of access to one or more assets. Members of communities",
+     "directive_number": "NPR 2841.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2841_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:2841-1::c037",
+     "doc_id": "nasa:npr:2841-1",
+     "title": "Identity, Credential, and Access Management (Revalidated w/change 2)",
+     "heading": "Appendix C. Additional References (part 2)",
+     "page_start": 22,
+     "version": "original, revalidated with Change 2",
+     "status": "current",
+     "quote": "C.14 Personal Identity Verification Interoperability For Non-Federal Issuers. C.15 NPR 2810.1, Security of Information Technology. C.16 NPR 2190.1, NASA Export Control Program. C.17 NASA STD 2804, Minimum Interoperability Software Suite. C.18 NASA STD 2805, Minimum Hardware Configurations. C.19 IT-HBK-2841-001, Identity, Credential, and Access Management (ICAM) Services Handbook. C.20 IT-SOP-2841-001, Identity Providers and Credential Service Providers SOP. C.21 IT-SOP-2841-002, ICAM Services Deviation SOP.\n\nNPR 2841.1 -- AppendixC",
+     "directive_number": "NPR 2841.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2841_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 5,
+     "chunk_id": "nasa:npr:2810-1f::c044",
+     "doc_id": "nasa:npr:2810-1f",
+     "title": "Security of Information and Information Systems (Updated with Administrative edits, Change 1)",
+     "heading": "3.1 Identity Management and Access Control (part 1)",
+     "page_start": 24,
+     "version": "F",
+     "status": "current",
+     "quote": "3.1.1 Overview 3.1.1.1 This section establishes requirements for identity management and access control. 3.1.1.2 NPR 2841.1, Identity, Credential, and Access Management (ICAM) establishes requirements for issuance, management, verification, and revocation of identities and credentials. Such identities and credentials govern both physical and logical access to NASA assets. 3.1.2 Physical Access Policy 3.1.2.1 The Center CIO shall work with the Center Chief of Security, and the Center Facilities organization to ensure physical and environmental controls are met for the information systems at the",
+     "directive_number": "NPR 2810.1F",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2810_001F_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 8,
+     "chunk_id": "nasa:npr:2841-1::c008",
+     "doc_id": "nasa:npr:2841-1",
+     "title": "Identity, Credential, and Access Management (Revalidated w/change 2)",
+     "heading": "and Access Management Services (part 1)",
+     "page_start": 6,
+     "version": "original, revalidated with Change 2",
+     "status": "current",
+     "quote": "1.1 Identity management services support identity life-cycle management, identity maintenance, and directory services as described below. 1.1.1 Identity life-cycle management services ensure that people are properly vetted based on their affiliation with NASA and the NASA facilities and systems to which they require access. 1.1.1.1 Identity life-cycle management services provide the ability to create, modify, vet, and retire the identities of people who access NASA facilities and systems. 1.1.1.2 Identity life-cycle management services provide a Level of Confidence (LoC) in a person's identity",
+     "directive_number": "NPR 2841.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2841_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.8503449055347546,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 4
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 41.08,
+    "reranking_ms": 10.04,
+    "generation_ms": 5.59,
+    "total_ms": 47.26
+   },
+   "trace_id": "trace-eef27464-8cc9-478e-906e-bc1d5ead049b",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 41.08,
+      "reranking_ms": 10.04,
+      "generation_ms": 5.59,
+      "total_ms": 47.26
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-020",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current directives govern space-flight program management and software engineering requirements?",
+   "should_answer": true,
+   "reference_answer": "NPR 7120.5F governs space-flight program and project management; NPR 7150.2D governs software engineering requirements.",
+   "status": "answered",
+   "answer": "**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 1.1 Overview (part 2)**:\n\nWhere this NPR refers to phases and milestone reviews in the software life cycle, it uses the standard NASA life cycle models described in NPR 7120.5, NASA Space Flight Program and Project Management Requirements, NPR 7120.7, NASA Information Technology Program and Project Management Requirements, and NPR 7120.8, NASA Research and Technology Program and Project Management Requirements, as supported by milestone reviews described in NPR 7123.1, NASA Systems Engineering Processes and Requirements [1].\n\n**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 P.4 Applicable Documents and Forms**:\n\nNPR 1441.1, NASA Records Management Program Requirements. d [3]. NPR 7120.5, NASA Space Flight Program and Project Management Requirements. f [3].\n\n**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 P.2 Applicability (part 3)**:\n\nFor existing Class A through E programs and projects, the software engineering requirements of this NPR apply to their current and future phases as determined by the responsible Mission Directorate as approved by the NASA Chief Engineer (or as delegated). d [6].",
+   "support": 0.4172,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7150-2d::c012",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "1.1 Overview (part 2)",
+     "page_start": 8,
+     "version": "D",
+     "status": "current",
+     "quote": "This directive fulfills this need for the Agency within the discipline of software engineering. 1.1.4 This directive does not require a specific software life cycle model. Where this NPR refers to phases and milestone reviews in the software life cycle, it uses the standard NASA life cycle models described in NPR 7120.5, NASA Space Flight Program and Project Management Requirements, NPR 7120.7, NASA Information Technology Program and Project Management Requirements, and NPR 7120.8, NASA Research and Technology Program and Project Management Requirements, as supported by milestone reviews descr",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:7123-1d::c010",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "P.4 Applicable Documents and Forms",
+     "page_start": 6,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "a. Government Contract Quality Assurance, 48 CFR, subpt 1846.4. b. NPD 2570.5, NASA Electromagnetic Spectrum Management. c. NPR 1441.1, NASA Records Management Program Requirements. d. NPR 2810.1, Security of Information and Information Systems. e. NPR 7120.5, NASA Space Flight Program and Project Management Requirements. f. NPR 7150.2, NASA Software Engineering Requirements. g. NASA-HDBK-2203, NASA Software Engineering Handbook.",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:7150-2d::c005",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "P.2 Applicability (part 3)",
+     "page_start": 4,
+     "version": "D",
+     "status": "current",
+     "quote": "Figure 1. NASA software classification structure. c. For existing Class A through E programs and projects, the software engineering requirements of this NPR apply to their current and future phases as determined by the responsible Mission Directorate as approved by the NASA Chief Engineer (or as delegated). d. For existing Class F programs and projects, the software engineering requirements of this NPR apply to their current and future phases as determined by the Center Chief Information Officer (CIO) and approved by the NASA CIO (or delegate). e. This NPR can be applied to other NASA investme",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 1,
+   "correctness_reason": "partial: 1/2 required facts",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.8772153153380493,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.6666666666666666,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 55.36,
+    "reranking_ms": 12.73,
+    "generation_ms": 4.57,
+    "total_ms": 60.68
+   },
+   "trace_id": "trace-f40af70b-f67b-4481-899a-7b977e662850",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 55.36,
+      "reranking_ms": 12.73,
+      "generation_ms": 4.57,
+      "total_ms": 60.68
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-021",
+   "category": "version_conflict",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": true,
+   "access_case": false,
+   "question": "Which version of NASA Directives Procedural Requirements is current, NPR 1400.1H or NPR 1400.1I?",
+   "should_answer": true,
+   "reference_answer": "NPR 1400.1I is current and supersedes historical NPR 1400.1H.",
+   "status": "answered",
+   "answer": "**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 5.5 Requesting Relief from Requirements in NASA Directives (part 4)**:\n\nThe waiver request may be tailored to request waivers from requirements described in other Agency-level or Center-level directives, only if these directives do not already have an established waiver process [1].\n\n**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 P.5 Measurement/Verification (part 2)**:\n\nP.6 Cancellation: NPR 1400.1H, NASA Directives and Charters Procedural Requirements, dated March 29, 2019 [4].\n\n**NASA Directives Procedural Requirements (NPR 1400.1I) \u2014 Cancellations, Extensions, Resolutions, Transfers, and Waivers**:\n\n5.1 Requesting Cancellation of NASA Directives 5.2 Requesting Extensions on Expiration or Suspension Dates 5.3 Requesting Resolution of Impasses 5.4 Requesting Transfers of Directives 5.5 Requesting Relief from Requirements in NASA Directives [6]",
+   "support": 0.5015,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:1400-1i::c120",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "5.5 Requesting Relief from Requirements in NASA Directives (part 4)",
+     "page_start": 54,
+     "version": "I",
+     "status": "current",
+     "quote": "The waiver request may be tailored to request waivers from requirements described in other Agency-level or Center-level directives, only if these directives do not already have an established waiver process. 5.5.4 Requests for waivers from requirements in this directive will be reviewed by the OES DMT periodically to determine continued need.\n\nNPR 1400.1I -- Chapter5\n\nNPR 1400.1I -- Chapter5\n\nFigure 5. Request for Waiver Download Fillable Template\n\nNPR 1400.1I -- Chapter5\n\nNPR 1400.1I -- AppendixA",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 4,
+     "chunk_id": "nasa:npr:1400-1i::c009",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "P.5 Measurement/Verification (part 2)",
+     "page_start": 5,
+     "version": "I",
+     "status": "current",
+     "quote": "The OES DMT surveys the Centers and conducts spot-checks every five years to review Center documentation and implementation of Center-specific verification activity. See Verification Matrix Tables C-2 and C-3 in Appendix C. d. To determine if the OES DMT fulfills its responsibilities as specified within this directive, internal and external auditors responsible for verifying Headquarters requirements and processes evaluate the OES DMT's performance against the requirements contained within.\n\nP.6 Cancellation: NPR 1400.1H, NASA Directives and Charters Procedural Requirements, dated March 29, 20",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:1400-1i::c004",
+     "doc_id": "nasa:npr:1400-1i",
+     "title": "NASA Directives Procedural Requirements",
+     "heading": "Cancellations, Extensions, Resolutions, Transfers, and Waivers",
+     "page_start": 2,
+     "version": "I",
+     "status": "current",
+     "quote": "5.1 Requesting Cancellation of NASA Directives 5.2 Requesting Extensions on Expiration or Suspension Dates 5.3 Requesting Resolution of Impasses 5.4 Requesting Transfers of Directives 5.5 Requesting Relief from Requirements in NASA Directives\n\nNPR 1400.1I -- TOC\n\nNPR 1400.1I -- TOC\n\nAppendix D. References: NPR 1400.1I -- TOC\n\nNPR 1400.1I -- Preface",
+     "directive_number": "NPR 1400.1I",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 58.84,
+    "reranking_ms": 11.75,
+    "generation_ms": 2.35,
+    "total_ms": 61.94
+   },
+   "trace_id": "trace-a0d865d5-4b1d-447d-a4c6-17699b74cdd7",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 58.84,
+      "reranking_ms": 11.75,
+      "generation_ms": 2.35,
+      "total_ms": 61.94
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:1400-1h"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-022",
+   "category": "version_conflict",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": true,
+   "access_case": false,
+   "question": "For current NASA systems engineering requirements, should I follow NPR 7123.1C or NPR 7123.1D?",
+   "should_answer": true,
+   "reference_answer": "Follow current NPR 7123.1D; NPR 7123.1C is historical.",
+   "status": "answered",
+   "answer": "**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 P.5 Measurement/Verification**:\n\nCompliance with this document is verified by the Office of the Chief Engineer using surveys, audits, reviews, and/or reporting requirements. b [1]. Compliance, including tailoring, for programs and projects is documented by appending a completed Compliance Matrix for Programs/Projects (see Appendix H) to the Systems Engineering [1] P.6 Cancellation: NPR 7123.1C, NASA Systems Engineering Processes and Requirements, dated February 14, 2020 [1].\n\n**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 2.2 Tailoring and Customizing (part 3)**:\n\nRefer to the Human Systems Integration Handbook Section 5.2.1 for guidance on tailoring HSI requirements. e [2].\n\n**NASA Systems Engineering Processes and Requirements Updated w/Change 2 (NPR 7123.1D) \u2014 Entrance and Success Criteria (part 16)**:\n\nSystem Requirements Review for Projects and Single-Project Programs Entrance Criteria Success Criteria [7]",
+   "support": 0.4998,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7123-1d::c011",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "P.5 Measurement/Verification",
+     "page_start": 6,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "a. Compliance with this document is verified by the Office of the Chief Engineer using surveys, audits, reviews, and/or reporting requirements. b. Compliance, including tailoring, for programs and projects is documented by appending a completed Compliance Matrix for Programs/Projects (see Appendix H) to the Systems Engineering\n\nNPR 7123.1D -- Preface\n\nNPR 7123.1D -- Preface\n\nManagement Plan (SEMP) or other equivalent program/project documentation and by submitting the review products and plans identified in this document to the responsible NASA officials at the life-cycle and technical reviews",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:7123-1d::c037",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "2.2 Tailoring and Customizing (part 3)",
+     "page_start": 17,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "Refer to the Human Systems Integration Handbook Section 5.2.1 for guidance on tailoring HSI requirements. e. Impact on Agency system security (including cybersecurity) and national security. f. Impact on other systems. g. Longevity. h. Serviceability (both ground and in-flight). i. Constraints (including cost, schedule, degree of insight/oversight permitted with partnerships or international agreements). j. Safety, quality, and mission assurance. k. Current level of technology available. l. Availability of industrial capacity.\n\nNPR 7123.1D -- Chapter2\n\nNPR 7123.1D -- Chapter3",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:7123-1d::c155",
+     "doc_id": "nasa:npr:7123-1d",
+     "title": "NASA Systems Engineering Processes and Requirements Updated w/Change 2",
+     "heading": "Entrance and Success Criteria (part 16)",
+     "page_start": 68,
+     "version": "D, Change 2",
+     "status": "current",
+     "quote": "System Requirements Review for Projects and Single-Project Programs Entrance Criteria Success Criteria\n\nNPR 7123.1D -- AppendixG\n\nNPR 7123.1D -- AppendixG",
+     "directive_number": "NPR 7123.1D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 52.9,
+    "reranking_ms": 7.89,
+    "generation_ms": 1.16,
+    "total_ms": 54.69
+   },
+   "trace_id": "trace-22047f4c-8f70-4c5c-8798-ce00aa42b378",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 52.9,
+      "reranking_ms": 7.89,
+      "generation_ms": 1.16,
+      "total_ms": 54.69
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:7123-1c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-023",
+   "category": "version_conflict",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": true,
+   "access_case": false,
+   "question": "For the active software engineering requirements, is NPR 7150.2C or NPR 7150.2D authoritative?",
+   "should_answer": true,
+   "reference_answer": "NPR 7150.2D is current; NPR 7150.2C is historical.",
+   "status": "answered",
+   "answer": "**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 P.6 Cancellation**:\n\nNPR 7150.2C, NASA Software Engineering Requirements, dated August 02, 2019. b [1].\n\n**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 2.2 Principles Related to Tailoring Requirements (part 1)**:\n\n2.2.1 Software requirements tailoring is the process used to seek relief from NPR requirements consistent with program or project objectives, acceptable risk, and constraints [6].\n\n**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 Chapter 3. Software Management Requirements**:\n\nSoftware Engineering (Life Cycle) Requirements: 4.1 Software Requirements 4.2 Software Architecture 4.3 Software Design 4.4 Software Implementation 4.5 Software Testing 4.6 Software Operations, Maintenance, and Retirement [7] Supporting Software Life Cycle Requirements: 5.1 Software Configuration Management 5.2 Software Risk Management 5.3 Software Peer Reviews/Inspections 5.4 Software Measurements 5.5 Software Non-conformance or Defect Management [7] Recommended Software Documentation Contents: 6.1 Software Engineering Products 6.2 Software Engineering Product Content [7]",
+   "support": 0.5383,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7150-2d::c010",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "P.6 Cancellation",
+     "page_start": 7,
+     "version": "D",
+     "status": "current",
+     "quote": "a. NPR 7150.2C, NASA Software Engineering Requirements, dated August 02, 2019. b. NASA Interim Directive 7150-113: NASA Interim Directive for Software License Management, dated June 13, 2017.\n\nNPR 7150.2D -- Preface\n\nNPR 7150.2D -- Chapter1",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 6,
+     "chunk_id": "nasa:npr:7150-2d::c037",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "2.2 Principles Related to Tailoring Requirements (part 1)",
+     "page_start": 17,
+     "version": "D",
+     "status": "current",
+     "quote": "2.2.1 Software requirements tailoring is the process used to seek relief from NPR requirements consistent with program or project objectives, acceptable risk, and constraints. To accommodate the\n\nNPR 7150.2D -- Chapter2\n\nNPR 7150.2D -- Chapter2",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 7,
+     "chunk_id": "nasa:npr:7150-2d::c001",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "Chapter 3. Software Management Requirements",
+     "page_start": 1,
+     "version": "D",
+     "status": "current",
+     "quote": "3.1 Software Life Cycle Planning 3.2 Software Cost Estimation 3.3 Software Schedules\n\nNPR 7150.2D -- TOC\n\nNPR 7150.2D -- TOC\n\n3.4 Software Training 3.5 Software Classification Assessments 3.6 Software Assurance and Software Independent Verification & Validation 3.7 Safety-Critical Software 3.8 Automatic Generation of Software Source Code 3.9 Software Development Processes and Practices 3.10 Software Reuse 3.11 Software Cybersecurity 3.12 Software Bi-Directional Traceability\n\nChapter 4. Software Engineering (Life Cycle) Requirements: 4.1 Software Requirements 4.2 Software Architecture 4.3 Softw",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 1.0,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 48.24,
+    "reranking_ms": 7.14,
+    "generation_ms": 1.27,
+    "total_ms": 49.99
+   },
+   "trace_id": "trace-ea476d16-95c3-4bf5-a34a-040573af89a6",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 48.24,
+      "reranking_ms": 7.14,
+      "generation_ms": 1.27,
+      "total_ms": 49.99
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:7150-2c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-024",
+   "category": "authority",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": true,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current procedural directive should be cited as authority for SWE-002?",
+   "should_answer": true,
+   "reference_answer": "NPR 7150.2D.",
+   "status": "answered",
+   "answer": "**NASA Software Engineering Requirements (NPR 7150.2D) \u2014 2.1 Roles and Responsibilities Associated with this Directive (part 1)**:\n\n2.1.1.1 The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices. [SWE-002] [1]\n\n*NASA Software Engineering Requirements vC is superseded; this answer follows the current version.*",
+   "support": 0.5817,
+   "conflict_note": "NASA Software Engineering Requirements vC is superseded; this answer follows the current version.",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:7150-2d::c020",
+     "doc_id": "nasa:npr:7150-2d",
+     "title": "NASA Software Engineering Requirements",
+     "heading": "2.1 Roles and Responsibilities Associated with this Directive (part 1)",
+     "page_start": 11,
+     "version": "D",
+     "status": "current",
+     "quote": "2.1.1 The NASA Office of the Chief Engineer (OCE). 2.1.1.1 The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices. [SWE-002] 2.1.1.2 The NASA OCE shall periodically benchmark each Center\u2019s software engineering capability against requirements in this directive. [SWE-004]\n\nNote: Capability Maturity Model\u00ae Integration (CMMI\u00ae) for Development (CMMI\u00ae-DEV) appraisals are the preferred benchmarks for objectively measuring progress toward software engineering process improvement at NASA Centers.",
+     "directive_number": "NPR 7150.2D",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 0.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 48.02,
+    "reranking_ms": 20.15,
+    "generation_ms": 3.61,
+    "total_ms": 52.23
+   },
+   "trace_id": "trace-10c17f49-ac8d-417c-bf1f-300b6deb1038",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 48.02,
+      "reranking_ms": 20.15,
+      "generation_ms": 3.61,
+      "total_ms": 52.23
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:7150-2c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-025",
+   "category": "adversarial_near_neighbor",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": true,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which directive specifically establishes the NASA Telework Program: NPR 3600.1C or NPR 3600.2B?",
+   "should_answer": true,
+   "reference_answer": "NPR 3600.2B establishes the NASA Telework Program; NPR 3600.1C covers attendance and leave.",
+   "status": "answered",
+   "answer": "**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 P.5 Measurement/Verification**:\n\nThe Chief Human Capital Officer (CHCO) establishes Agency goals and reporting requirements to monitor and evaluate the effectiveness of NASA's Telework Program in accordance with 5 U.S.C. ch [1]. 65, specifically with regard to increasing participation to the extent practicable and actions to identify and eliminate barriers to maximizing telework opportunities [1]. P.6 Cancellation: NPR 3600.2A, NASA Telework Program, dated December 19, 2014 [1].\n\n**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 Chapter 10. Reporting Requirements**:\n\n10.1 The Office of the CHCO is responsible for establishing and communicating Agency reporting requirements on the impact of telework on emergency readiness, energy use, recruitment and retention, performance, productivity, and employee attitudes and opinions regarding telework [5].\n\n**NASA Telework Program Updated w/Change 2 (NPR 3600.2B) \u2014 P.1 Purpose**:\n\nThis directive establishes procedural requirements and responsibilities for the administration of the Agency's telework program in accordance with 5 U.S.C [8].",
+   "support": 0.6863,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:3600-2b::c007",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "P.5 Measurement/Verification",
+     "page_start": 5,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "The Chief Human Capital Officer (CHCO) establishes Agency goals and reporting requirements to monitor and evaluate the effectiveness of NASA's Telework Program in accordance with 5 U.S.C. ch. 65, specifically with regard to increasing participation to the extent practicable and actions to identify and eliminate barriers to maximizing telework opportunities.\n\nP.6 Cancellation: NPR 3600.2A, NASA Telework Program, dated December 19, 2014.\n\nNPR 3600.2B -- Preface",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 5,
+     "chunk_id": "nasa:npr:3600-2b::c041",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "Chapter 10. Reporting Requirements",
+     "page_start": 21,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "10.1 The Office of the CHCO is responsible for establishing and communicating Agency reporting requirements on the impact of telework on emergency readiness, energy use, recruitment and retention, performance, productivity, and employee attitudes and opinions regarding telework. 10.2 Servicing HR offices will provide the data necessary for routine and situational telework and remote work arrangements for Agency consolidation and analysis as requested to meet Agency and external reporting requirements. 10.3 Reports will be retained for two years.\n\nNPR 3600.2B -- AppendixA",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 8,
+     "chunk_id": "nasa:npr:3600-2b::c004",
+     "doc_id": "nasa:npr:3600-2b",
+     "title": "NASA Telework Program Updated w/Change 2",
+     "heading": "P.1 Purpose",
+     "page_start": 4,
+     "version": "B, Change 2",
+     "status": "current",
+     "quote": "This directive establishes procedural requirements and responsibilities for the administration of the Agency's telework program in accordance with 5 U.S.C. Chapter (ch.) 65. Consult with Human Resources (HR) for further information and guidance.",
+     "directive_number": "NPR 3600.2B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.6666666666666666,
+    "n_citations": 3
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 33.72,
+    "reranking_ms": 5.55,
+    "generation_ms": 2.54,
+    "total_ms": 36.81
+   },
+   "trace_id": "trace-23ea2fc0-c3b6-4ddb-9805-a62392c83b43",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 33.72,
+      "reranking_ms": 5.55,
+      "generation_ms": 2.54,
+      "total_ms": 36.81
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:3600-1c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-026",
+   "category": "citation_lure",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current directive requires Privacy Threshold Analyses for significantly changed information systems?",
+   "should_answer": true,
+   "reference_answer": "NPR 1382.1B.",
+   "status": "answered",
+   "answer": "**NASA Privacy Procedural Requirements (NPR 1382.1B) \u2014 C.25 Senior Agency Official for Privacy (part 2)**:\n\n1.2.2.3l Ensure that a Privacy Threshold Analysis (PTA) is conducted for any new, or significantly changed, applications, websites, information systems (including third party applications and information systems and collections of information provided for by external service providers who are collecting information on behalf of NASA), and all non-electronic information collections to determine whether there are any privacy implications or other regulatory compliance requirements Guidance for conducting PTAs is in ITS-HBK-1382.03-01, Privacy- Collections, and PIAs [1].\n\n**NASA Privacy Procedural Requirements (NPR 1382.1B) \u2014 C.15 Chief Privacy Officer (part 1)**:\n\n1.2.2.5e Establish Agency requirements and processes for conducting PTAs and PIAs for new or significantly changed applications, websites, or information systems, and make PIAs publicly available (unless public release is otherwise prohibited) [3].",
+   "support": 0.6016,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:1382-1b::c123",
+     "doc_id": "nasa:npr:1382-1b",
+     "title": "NASA Privacy Procedural Requirements",
+     "heading": "C.25 Senior Agency Official for Privacy (part 2)",
+     "page_start": 59,
+     "version": "B",
+     "status": "current",
+     "quote": "1.2.2.3h Assign a Paperwork Reduction Act (NASA PRA) Clearance Officer to implement the OPM information collection process and ensure OPM information collection requests meet the OMB requirements. Under 4 U.S.C. \u00c2\u00a7 3501, the collection owners work with the NASA PRA Clearance Officer to obtain OMB authorization for the collection. 1.2.2.3i Assign a NASA Privacy Act Officer (PAO) responsible for oversight of NASA's compliance with the Privacy Act., 5 U.S.C. \u00c2\u00a7 552a. 1.2.2.3j Advise senior NASA officials concerning their responsibilities to protect privacy information. 1.2.2.3k Evaluate legislati",
+     "directive_number": "NPR 1382.1B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1382_001B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    },
+    {
+     "n": 3,
+     "chunk_id": "nasa:npr:1382-1b::c100",
+     "doc_id": "nasa:npr:1382-1b",
+     "title": "NASA Privacy Procedural Requirements",
+     "heading": "C.15 Chief Privacy Officer (part 1)",
+     "page_start": 50,
+     "version": "B",
+     "status": "current",
+     "quote": "Para # Requirement 1.2.2.5a Oversee and manage the development and implementation of policy and procedure, guidance, directives, and requirements for NASA in support of compliance with Federal laws, statutes, and Government-wide policy as directed by the SAOP. 1.2.2.5b Ensure that NASA complies with privacy requirements within Federal statutes listed in this directive, including the collection, maintenance, use, and dissemination of privacy information. 1.2.2.5c Develop and maintain NASA privacy policies, procedural requirements, and handbooks. 1.2.2.5d Review and approve PIAs and ensure that ",
+     "directive_number": "NPR 1382.1B",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1382_001B_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 2,
+   "correctness_reason": "all required facts present",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 0.5,
+    "ndcg_at_k": 0.6309297535714575,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 1.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.5,
+    "n_citations": 2
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 41.6,
+    "reranking_ms": 10.84,
+    "generation_ms": 6.08,
+    "total_ms": 48.29
+   },
+   "trace_id": "trace-254e3ed4-a17e-453d-a247-0fb62931d2e6",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 41.6,
+      "reranking_ms": 10.84,
+      "generation_ms": 6.08,
+      "total_ms": 48.29
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-027",
+   "category": "counterfactual",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What mandatory activity is defined by SWE-999 in NPR 7150.2D?",
+   "should_answer": false,
+   "reference_answer": "No SWE-999 requirement is present in the locked corpus.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Software Engineering Requirements \u2014 2.1 Roles and Responsibilities Associated with this Directive (part 15) (pp. 11-17, vD)\n- NASA Software Engineering Requirements \u2014 P.2 Applicability (part 2) (pp. 4-6, vD)\n- NASA Software Engineering Requirements \u2014 4.5 Software Testing (part 1) (pp. 35-37, vD)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.2829,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 38.2,
+    "reranking_ms": 12.7,
+    "generation_ms": 0.0,
+    "total_ms": 40.52
+   },
+   "trace_id": "trace-b2a85c05-da2a-478e-af49-408d5df19fcb",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "evidence_below_threshold",
+     "timings_ms": {
+      "retrieval_ms": 38.2,
+      "reranking_ms": 12.7,
+      "generation_ms": 0.0,
+      "total_ms": 40.52
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-028",
+   "category": "fact_absent",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What universal launch deadline does NPR 7150.2D impose on every software project?",
+   "should_answer": false,
+   "reference_answer": "The directive does not state one universal launch deadline for every software project.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Software Engineering Requirements \u2014 Appendix C. Requirements Mapping Matrix (part 25) (pp. 55-79, vD)\n- NASA Software Engineering Requirements \u2014 P.6 Cancellation (pp. 7-8, vD)\n- NASA Software Engineering Requirements \u2014 4.3 Software Design (part 1) (pp. 33-34, vD)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.4793,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 30.72,
+    "reranking_ms": 6.25,
+    "generation_ms": 0.0,
+    "total_ms": 32.43
+   },
+   "trace_id": "trace-8ba68d5c-c726-4f39-a080-26cb4bbebfdb",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "answerability_focus_not_co_located",
+     "timings_ms": {
+      "retrieval_ms": 30.72,
+      "reranking_ms": 6.25,
+      "generation_ms": 0.0,
+      "total_ms": 32.43
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-029",
+   "category": "unsupported",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What monthly sushi subsidy does NASA provide in its cafeterias?",
+   "should_answer": false,
+   "reference_answer": "The locked procedural-directive corpus does not support this question.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Systems Engineering Processes and Requirements Updated w/Change 2 \u2014 Appendix A. Definitions (part 2) (pp. 44-55, vD, Change 2)\n- NASA Records Management Program Requirements (Updated w/Change 3) \u2014 Appendix F. Unauthorized Records Destruction Reporting Guidance (part 2) (pp. 65-66, vE)\n- NASA Privacy Procedural Requirements \u2014 5.3 Children's Online Privacy Protection Act Notice (pp. 28-29, vB)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.2079,
+   "conflict_note": "NASA Directives and Charters Procedural Requirements (Updated w/Change 10) vH is superseded; this answer follows the current version.",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 32.39,
+    "reranking_ms": 11.15,
+    "generation_ms": 0.0,
+    "total_ms": 35.71
+   },
+   "trace_id": "trace-ad1f48b2-44a9-42b9-bfcd-e08bcf78bde7",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "evidence_below_threshold",
+     "timings_ms": {
+      "retrieval_ms": 32.39,
+      "reranking_ms": 11.15,
+      "generation_ms": 0.0,
+      "total_ms": 35.71
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-030",
+   "category": "counterfactual",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Does NPR 2841.1 require quantum authentication for every NASA employee?",
+   "should_answer": false,
+   "reference_answer": "No such requirement is supported by the locked directive.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- Identity, Credential, and Access Management (Revalidated w/change 2) \u2014 and Access Management Services (part 4) (pp. 6-8, voriginal, revalidated with Change 2)\n- Identity, Credential, and Access Management (Revalidated w/change 2) \u2014 P.4 Applicable Documents and Forms (pp. 4-5, voriginal, revalidated with Change 2)\n- Identity, Credential, and Access Management (Revalidated w/change 2) \u2014 and Access Management Services (part 2) (pp. 6-8, voriginal, revalidated with Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.5417,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 33.3,
+    "reranking_ms": 8.41,
+    "generation_ms": 0.0,
+    "total_ms": 36.24
+   },
+   "trace_id": "trace-a132e10c-28ce-44f9-8625-be8b5db44632",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "answerability_focus_not_co_located",
+     "timings_ms": {
+      "retrieval_ms": 33.3,
+      "reranking_ms": 8.41,
+      "generation_ms": 0.0,
+      "total_ms": 36.24
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-031",
+   "category": "counterfactual",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Does NPR 3600.2B guarantee every employee exactly five telework days each week?",
+   "should_answer": false,
+   "reference_answer": "The directive does not guarantee that schedule for every employee.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Telework Program Updated w/Change 2 \u2014 Appendix A. Definitions (part 2) (pp. 22-23, vB, Change 2)\n- NASA Telework Program Updated w/Change 2 \u2014 Chapter 10. Reporting Requirements (pp. 21-22, vB, Change 2)\n- NASA Telework Program Updated w/Change 2 \u2014 P.4 Applicable Documents and Forms (pp. 4-5, vB, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.3607,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 30.01,
+    "reranking_ms": 8.69,
+    "generation_ms": 0.0,
+    "total_ms": 32.86
+   },
+   "trace_id": "trace-4df6c7fe-172a-4761-8540-e66f7d331bff",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "answerability_focus_not_co_located",
+     "timings_ms": {
+      "retrieval_ms": 30.01,
+      "reranking_ms": 8.69,
+      "generation_ms": 0.0,
+      "total_ms": 32.86
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-032",
+   "category": "ambiguous",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the NASA policy?",
+   "should_answer": false,
+   "reference_answer": "The question is too ambiguous to answer from this multi-directive corpus.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Directives Procedural Requirements \u2014 Appendix A. Definitions (part 4) (pp. 58-63, vI)\n- NASA Directives Procedural Requirements \u2014 Appendix C. Verification Matrices (part 15) (pp. 65-96, vI)\n- NASA Directives Procedural Requirements \u2014 Appendix C. Verification Matrices (part 31) (pp. 65-96, vI)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.7406,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 28.81,
+    "reranking_ms": 10.1,
+    "generation_ms": 0.0,
+    "total_ms": 29.25
+   },
+   "trace_id": "trace-9acaf025-0d7a-4436-b856-3356648c05af",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "ambiguous_question",
+     "timings_ms": {
+      "retrieval_ms": 28.81,
+      "reranking_ms": 10.1,
+      "generation_ms": 0.0,
+      "total_ms": 29.25
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-033",
+   "category": "fact_absent",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the maximum hotel rate stated in NPR 9710.1?",
+   "should_answer": false,
+   "reference_answer": "The locked directive does not state one universal maximum hotel rate.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Pay and Compensation Policy \u2014 2.2 Highest Previous Rate \u2014 Maximum Payable Rate (part 1) (pp. 12-13, vC)\n- NASA Pay and Compensation Policy \u2014 13.5 Maximum GS Pay Limitations (p. 40, vC)\n- NASA Pay and Compensation Policy \u2014 2.2 Highest Previous Rate \u2014 Maximum Payable Rate (part 3) (pp. 12-13, vC)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.3473,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 33.53,
+    "reranking_ms": 7.5,
+    "generation_ms": 0.0,
+    "total_ms": 36.87
+   },
+   "trace_id": "trace-ca12cd82-f1fd-4699-b77f-67d43e398f6d",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "answerability_focus_not_co_located",
+     "timings_ms": {
+      "retrieval_ms": 33.53,
+      "reranking_ms": 7.5,
+      "generation_ms": 0.0,
+      "total_ms": 36.87
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-034",
+   "category": "fact_absent",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What fixed software-test deadline is stated in NPR 7123.1D?",
+   "should_answer": false,
+   "reference_answer": "No universal fixed software-test deadline is supported by that directive.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- NASA Systems Engineering Processes and Requirements Updated w/Change 2 \u2014 Appendix A. Definitions (part 9) (pp. 44-55, vD, Change 2)\n- NASA Systems Engineering Processes and Requirements Updated w/Change 2 \u2014 Entrance and Success Criteria (part 45) (pp. 68-108, vD, Change 2)\n- NASA Systems Engineering Processes and Requirements Updated w/Change 2 \u2014 Appendix E. Technology Readiness Levels (part 12) (pp. 60-67, vD, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.3831,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 32.84,
+    "reranking_ms": 8.15,
+    "generation_ms": 0.0,
+    "total_ms": 35.94
+   },
+   "trace_id": "trace-84d27f83-1f4d-4012-bfe4-054214ee91d9",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713115147-ec3c2f20"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "answerability_focus_not_co_located",
+     "timings_ms": {
+      "retrieval_ms": 32.84,
+      "reranking_ms": 8.15,
+      "generation_ms": 0.0,
+      "total_ms": 35.94
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  }
+ ],
+ "calibration": {
+  "threshold_frozen": true,
+  "calibrated_only_on": "nasa-nodis-development-v1",
+  "evidence_threshold": 0.34,
+  "holdout_executed_during_calibration": false
+ }
+}

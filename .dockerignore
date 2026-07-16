@@ -1,0 +1,36 @@
+.git/
+.github/
+.venv/
+venv/
+
+# Never send local configuration or credentials to the Docker build context.
+.env*
+*.pem
+*.key
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage*
+
+# Recreated from the immutable NASA lock during the image build.
+corpus/
+var/
+runs/
+outputs/
+
+# Keep only the frozen development calibration needed to unlock the sealed
+# holdout regression that CI executes inside the built image.
+results/*
+!results/nasa_development_improved.json
+
+docs/
+tests/
+corpus_src/
+.streamlit/
+app.py
+README.md
+docker-compose.yml

@@ -1,0 +1,311 @@
+schema_version: 1
+snapshot_id: nasa-nodis-procedural-2026-07-13
+parser_version: eka-parser-2
+ingestion_config_version: nasa-nodis-v1
+discovery_pages:
+  - https://nodis3.gsfc.nasa.gov/rpt_current_directives.cfm
+  - https://nodis3.gsfc.nasa.gov/npr_sort.cfm
+attribution: >-
+  Source documents and metadata are attributed to the National Aeronautics and
+  Space Administration (NASA) Online Directives Information System (NODIS).
+disclaimer: >-
+  Independent portfolio project. Not affiliated with, sponsored by, or endorsed
+  by NASA. NODIS pages are uncontrolled when printed; consult NODIS before any
+  operational use.
+
+# Human-reviewed allow-list. Discovery is exactly these 15 current directives
+# plus three predecessors verified through their official NODIS history pages.
+# The connector never follows links and never enumerates the full NODIS library.
+documents:
+  - source_id: nasa:npr:1382-1b
+    stable_document_id: NPR-1382.1
+    directive_number: NPR 1382.1B
+    title: NASA Privacy Procedural Requirements
+    status: current
+    effective_date: 2022-07-26
+    expiration_date: 2027-07-26
+    revision: B
+    responsible_office: Office of the Chief Information Officer
+    supersedes: nasa:npr:1382-1a
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1382_001B_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_1382_001B_/N_PR_1382_001B_.pdf
+    local_source_filename: npr-1382-1b.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:1400-1i
+    stable_document_id: NPR-1400.1
+    directive_number: NPR 1400.1I
+    title: NASA Directives Procedural Requirements
+    status: current
+    effective_date: 2024-11-01
+    expiration_date: 2029-11-01
+    revision: I
+    responsible_office: Chief of Staff
+    supersedes: nasa:npr:1400-1h
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1400_001I_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_1400_001I_/N_PR_1400_001I_.pdf
+    local_source_filename: npr-1400-1i.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:1400-1h
+    stable_document_id: NPR-1400.1
+    directive_number: NPR 1400.1H
+    title: NASA Directives and Charters Procedural Requirements (Updated w/Change 10)
+    status: historical
+    effective_date: 2019-03-29
+    expiration_date: 2024-12-31
+    cancellation_date: 2024-11-01
+    revision: H
+    responsible_office: Chief of Staff (NODIS code AH)
+    superseded_by: nasa:npr:1400-1i
+    source_url: https://nodis3.gsfc.nasa.gov/directive_history.cfm?Internal_ID=N_PR_1400_001H_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_1400_001H_&page_name=all
+    local_source_filename: npr-1400-1h-historical.html
+    content_type: text/html
+    public_use_note: Historical NASA NODIS source retained only for controlled version-conflict evaluation.
+
+  - source_id: nasa:npr:1441-1e
+    stable_document_id: NPR-1441.1
+    directive_number: NPR 1441.1E
+    title: NASA Records Management Program Requirements (Updated w/Change 3)
+    status: current
+    effective_date: 2015-01-29
+    expiration_date: 2030-05-22
+    revision: E
+    responsible_office: Office of the Chief Information Officer
+    supersedes: nasa:npr:1441-1d
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1441_001E_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_1441_001E_/N_PR_1441_001E_.pdf
+    local_source_filename: npr-1441-1e.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:1600-1a
+    stable_document_id: NPR-1600.1
+    directive_number: NPR 1600.1A
+    title: NASA Security Program Procedural Requirements (Updated with Change 1)
+    status: current
+    effective_date: 2013-08-12
+    expiration_date: 2028-12-12
+    revision: A
+    responsible_office: Office of Protective Services
+    supersedes: nasa:npr:1600-1
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_1600_001A_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_1600_001A_/N_PR_1600_001A_.pdf
+    local_source_filename: npr-1600-1a.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:2810-1f
+    stable_document_id: NPR-2810.1
+    directive_number: NPR 2810.1F
+    title: Security of Information and Information Systems (Updated with Administrative edits, Change 1)
+    status: current
+    effective_date: 2022-01-03
+    expiration_date: 2027-01-03
+    revision: F
+    responsible_office: Office of the Chief Information Officer
+    supersedes: nasa:npr:2810-1a
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2810_001F_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_2810_001F_/N_PR_2810_001F_.pdf
+    local_source_filename: npr-2810-1f.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:2841-1
+    stable_document_id: NPR-2841.1
+    directive_number: NPR 2841.1
+    title: Identity, Credential, and Access Management (Revalidated w/change 2)
+    status: current
+    effective_date: 2011-01-06
+    expiration_date: 2027-01-06
+    revision: original, revalidated with Change 2
+    responsible_office: Office of the Chief Information Officer
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_2841_0001_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_2841_0001_/N_PR_2841_0001_.pdf
+    local_source_filename: npr-2841-1.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:3530-1c
+    stable_document_id: NPR-3530.1
+    directive_number: NPR 3530.1C
+    title: NASA Pay and Compensation Policy
+    status: current
+    effective_date: 2009-01-12
+    expiration_date: 2027-06-02
+    revision: C
+    responsible_office: Office of the Chief Human Capital Officer
+    supersedes: nasa:npr:3530-1a
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3530_001C_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_3530_001C_/N_PR_3530_001C_.pdf
+    local_source_filename: npr-3530-1c.pdf
+    content_type: application/pdf
+    metadata_note: Current-directives master list says 2027-06-02; landing header observed 2025-11-30.
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:3600-1c
+    stable_document_id: NPR-3600.1
+    directive_number: NPR 3600.1C
+    title: Attendance and Leave
+    status: current
+    effective_date: 2022-09-01
+    expiration_date: 2027-09-01
+    revision: C
+    responsible_office: Office of the Chief Human Capital Officer
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_001C_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_3600_001C_/N_PR_3600_001C_.pdf
+    local_source_filename: npr-3600-1c.pdf
+    content_type: application/pdf
+    metadata_note: Current directive cancels NPR 3600.3 and NPR 3600.1A.
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:3600-2b
+    stable_document_id: NPR-3600.2
+    directive_number: NPR 3600.2B
+    title: NASA Telework Program Updated w/Change 2
+    status: current
+    effective_date: 2019-09-23
+    expiration_date: 2029-09-23
+    revision: B, Change 2
+    responsible_office: Office of the Chief Human Capital Officer
+    supersedes: nasa:npr:3600-2a
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3600_002B_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_3600_002B_/N_PR_3600_002B_.pdf
+    local_source_filename: npr-3600-2b.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:3713-1c
+    stable_document_id: NPR-3713.1
+    directive_number: NPR 3713.1C
+    title: Reasonable Accommodations Procedures for Individuals with Disabilities (Updated with Change 1)
+    status: current
+    effective_date: 2019-04-22
+    expiration_date: 2030-04-21
+    revision: C, Change 1
+    responsible_office: Office of Diversity and Equal Opportunity
+    supersedes: nasa:npr:3713-1b
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_3713_001C_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_3713_001C_/N_PR_3713_001C_.pdf
+    local_source_filename: npr-3713-1c.pdf
+    content_type: application/pdf
+    metadata_note: Current-directives master list says 2030-04-21; landing header observed 2026-04-22.
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:7120-5f
+    stable_document_id: NPR-7120.5
+    directive_number: NPR 7120.5F
+    title: NASA Space Flight Program and Project Management Requirements w/Change 4
+    status: current
+    effective_date: 2021-08-03
+    expiration_date: 2027-02-03
+    revision: F, Change 4
+    responsible_office: Associate Administrator
+    supersedes: nasa:npr:7120-5e
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7120_005F_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7120_005F_/N_PR_7120_005F_.pdf
+    local_source_filename: npr-7120-5f.pdf
+    content_type: application/pdf
+    metadata_note: Landing page warns that NID 7120.148 contains more recent interim requirements.
+    public_use_note: Public NASA NODIS source; verify the current version and interim directive before use.
+
+  - source_id: nasa:npr:7123-1d
+    stable_document_id: NPR-7123.1
+    directive_number: NPR 7123.1D
+    title: NASA Systems Engineering Processes and Requirements Updated w/Change 2
+    status: current
+    effective_date: 2023-07-05
+    expiration_date: 2028-07-05
+    revision: D, Change 2
+    responsible_office: Office of the Chief Engineer
+    supersedes: nasa:npr:7123-1c
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7123_001D_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7123_001D_/N_PR_7123_001D_.pdf
+    local_source_filename: npr-7123-1d.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:7123-1c
+    stable_document_id: NPR-7123.1
+    directive_number: NPR 7123.1C
+    title: NASA Systems Engineering Processes and Requirements (w/Change 2)
+    status: historical
+    effective_date: 2020-02-14
+    expiration_date: 2025-02-14
+    revision: C, Change 2
+    responsible_office: Office of the Chief Engineer (NODIS code KA)
+    superseded_by: nasa:npr:7123-1d
+    source_url: https://nodis3.gsfc.nasa.gov/directive_history.cfm?Internal_ID=N_PR_7123_001C_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_001C_&page_name=all
+    local_source_filename: npr-7123-1c-historical.html
+    content_type: text/html
+    metadata_note: NODIS history page exposes no cancellation date.
+    public_use_note: Historical NASA NODIS source retained only for controlled version-conflict evaluation.
+
+  - source_id: nasa:npr:7150-2d
+    stable_document_id: NPR-7150.2
+    directive_number: NPR 7150.2D
+    title: NASA Software Engineering Requirements
+    status: current
+    effective_date: 2022-03-08
+    expiration_date: 2027-03-08
+    revision: D
+    responsible_office: Office of the Chief Engineer
+    supersedes: nasa:npr:7150-2c
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_7150_002D_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7150_002D_/N_PR_7150_002D_.pdf
+    local_source_filename: npr-7150-2d.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:7150-2c
+    stable_document_id: NPR-7150.2
+    directive_number: NPR 7150.2C
+    title: NASA Software Engineering Requirements
+    status: historical
+    effective_date: 2019-08-02
+    expiration_date: 2024-08-02
+    cancellation_date: 2020-08-20
+    revision: C
+    responsible_office: Office of the Chief Engineer (NODIS code KA)
+    superseded_by: nasa:npr:7150-2d
+    source_url: https://nodis3.gsfc.nasa.gov/directive_history.cfm?Internal_ID=N_PR_7150_002C_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7150_002C_&page_name=all
+    local_source_filename: npr-7150-2c-historical.html
+    content_type: text/html
+    metadata_note: History page identifies NPR 7150.2D as the cancelling successor.
+    public_use_note: Historical NASA NODIS source retained only for controlled version-conflict evaluation.
+
+  - source_id: nasa:npr:8621-1d
+    stable_document_id: NPR-8621.1
+    directive_number: NPR 8621.1D
+    title: NASA Procedural Requirements for Mishap and Close Call Reporting, Investigating, and Recordkeeping (updated w/Change 4)
+    status: current
+    effective_date: 2020-07-06
+    expiration_date: 2028-12-30
+    revision: D, Change 4
+    responsible_office: Office of Safety and Mission Assurance
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_8621_001D_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_8621_001D_/N_PR_8621_001D_.pdf
+    local_source_filename: npr-8621-1d.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.
+
+  - source_id: nasa:npr:9710-1
+    stable_document_id: NPR-9710.1
+    directive_number: NPR 9710.1
+    title: General Travel Requirements (Updated with Change 2 June 28, 2021)
+    status: current
+    effective_date: 2018-06-20
+    expiration_date: 2030-01-29
+    revision: original, Change 2
+    responsible_office: Office of the Chief Financial Officer
+    supersedes: nasa:npr:9700-1
+    source_url: https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main
+    content_url: https://nodis3.gsfc.nasa.gov/npg_img/N_PR_9710_0001_/N_PR_9710_0001_.pdf
+    local_source_filename: npr-9710-1.pdf
+    content_type: application/pdf
+    public_use_note: Public NASA NODIS source; verify the current version before use.

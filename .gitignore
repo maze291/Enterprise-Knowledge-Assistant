@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Generated artifacts (rebuild with scripts/build_corpus.py + scripts/ingest.py)
+corpus/
+var/
+runs/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Logs and temporary files
+*.log
+outputs/source-snapshots/*.zip
+~$*.pptx
+
+# OS noise
+Thumbs.db
+.DS_Store

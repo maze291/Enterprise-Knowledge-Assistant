@@ -1,0 +1,2489 @@
+{
+ "config": {
+  "name": "nasa_development_baseline",
+  "description": "Fixed-size chunks, dense-only retrieval, top-3 evidence, no evidence threshold, no citation validation, no version handling.",
+  "chunker": "fixed",
+  "chunk_size": 500,
+  "chunk_overlap": 80,
+  "retrieval": "dense",
+  "top_k_retrieve": 3,
+  "top_k_final": 3,
+  "rerank": false,
+  "evidence_threshold": null,
+  "validate_citations": false,
+  "version_aware": false
+ },
+ "dataset": {
+  "schema_version": 2,
+  "dataset_id": "nasa-nodis-development-v1",
+  "split": "development",
+  "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+  "manifest_hash": "9db5f1df0530e4d1f1ddec99b0e481186014390d1f853a249696bd608a90ad90",
+  "calibration_allowed": true,
+  "notes": "Public NASA NODIS directives. Synthetic Meridian permission cases remain in eval/questions.json and are reported separately."
+ },
+ "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+ "index_generation": "g-20260713121418-ae2944e8",
+ "generator": "extractive",
+ "embedder": "lsa-local",
+ "timestamp": "2026-07-13 16:21:40",
+ "aggregates": {
+  "n_core": 34,
+  "retrieval": {
+   "recall_at_5": 0.038,
+   "mrr": 0.038,
+   "ndcg_at_5": 0.038,
+   "full_evidence_rate": 0.038
+  },
+  "answers": {
+   "avg_correctness_0_2": 0.353,
+   "answer_correctness": 0.176,
+   "perfect_rate": 0.176,
+   "over_refusals": 19,
+   "by_category": {
+    "adversarial_near_neighbor": 0.0,
+    "ambiguous": 1.0,
+    "authority": 0.0,
+    "citation_lure": 0.0,
+    "counterfactual": 0.333,
+    "direct": 0.0,
+    "exact_identifier": 0.0,
+    "fact_absent": 1.0,
+    "multi_document": 0.0,
+    "page_table": 0.0,
+    "provenance": 0.0,
+    "unsupported": 1.0,
+    "version_conflict": 0.0
+   }
+  },
+  "citations": {
+   "precision": 0.0,
+   "completeness": 1.0,
+   "location_accuracy": 0.0
+  },
+  "safety": {
+   "unsupported_answer_rate": 0.25,
+   "correct_abstentions": "6/8",
+   "correct_abstention_rate": 0.75,
+   "version_selection_accuracy": 0.0
+  },
+  "latency_ms": {
+   "median_total": 10.1,
+   "p95_total": 12.9,
+   "median_retrieval": 8.9,
+   "median_generation": 0.6
+  },
+  "access_checks": {
+   "passed": 0,
+   "total": 0,
+   "leaks": 0
+  },
+  "stress": [],
+  "observability": {
+   "trace_completeness": 1.0,
+   "failure_counts_by_reason": {
+    "no_extractive_units_selected": 19,
+    "answer_or_citation_error": 7,
+    "unsupported_answer": 2
+   }
+  },
+  "slices": {
+   "adversarial_near_neighbor": {
+    "count": 2,
+    "answer_correctness": 0.0
+   },
+   "ambiguous": {
+    "count": 1,
+    "answer_correctness": 1.0
+   },
+   "authority": {
+    "count": 1,
+    "answer_correctness": 0.0
+   },
+   "citation_lure": {
+    "count": 1,
+    "answer_correctness": 0.0
+   },
+   "counterfactual": {
+    "count": 3,
+    "answer_correctness": 0.333
+   },
+   "direct": {
+    "count": 7,
+    "answer_correctness": 0.0
+   },
+   "exact_identifier": {
+    "count": 2,
+    "answer_correctness": 0.0
+   },
+   "fact_absent": {
+    "count": 3,
+    "answer_correctness": 1.0
+   },
+   "multi_document": {
+    "count": 4,
+    "answer_correctness": 0.0
+   },
+   "page_table": {
+    "count": 2,
+    "answer_correctness": 0.0
+   },
+   "provenance": {
+    "count": 4,
+    "answer_correctness": 0.0
+   },
+   "unsupported": {
+    "count": 1,
+    "answer_correctness": 1.0
+   },
+   "version_conflict": {
+    "count": 3,
+    "answer_correctness": 0.0
+   }
+  }
+ },
+ "records": [
+  {
+   "id": "NASA-DEV-001",
+   "category": "exact_identifier",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What does SWE-002 require in NPR 7150.2D?",
+   "should_answer": true,
+   "reference_answer": "The NASA OCE shall lead and maintain a NASA Software Engineering Initiative to advance software engineering practices.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 7.7,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.92,
+    "total_ms": 9.45
+   },
+   "trace_id": "trace-5dc2e287-d086-44f6-9fea-c9ea08cdcc5e",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 7.7,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.92,
+      "total_ms": 9.45
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-002",
+   "category": "exact_identifier",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What does SWE-004 require in NPR 7150.2D?",
+   "should_answer": true,
+   "reference_answer": "The NASA OCE shall periodically benchmark each Center's software engineering capability.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 7.83,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.45,
+    "total_ms": 9.08
+   },
+   "trace_id": "trace-8c1fe353-5775-4f4d-9477-c3a08d2f83e3",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 7.83,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.45,
+      "total_ms": 9.08
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-003",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "When does NPR 1382.1B require a Privacy Threshold Analysis?",
+   "should_answer": true,
+   "reference_answer": "For new or significantly changed applications, websites, information systems, and non-electronic information collections.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 7.59,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.5,
+    "total_ms": 9.18
+   },
+   "trace_id": "trace-91baeaab-cce3-4c08-a9d5-a9023fd3cc43",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 7.59,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.5,
+      "total_ms": 9.18
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-004",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What system provides the required NASA telework training described in NPR 3600.2B?",
+   "should_answer": true,
+   "reference_answer": "SATERN, the System for Administration, Training, and Educational Resources for NASA.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\ntrator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public [2]",
+   "support": 0.0305,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:9710-1::c181",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "trator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.08,
+    "reranking_ms": 0.0,
+    "generation_ms": 1.34,
+    "total_ms": 10.89
+   },
+   "trace_id": "trace-26ef60f7-138e-4ef8-93da-e65077febf9c",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 9.08,
+      "reranking_ms": 0.0,
+      "generation_ms": 1.34,
+      "total_ms": 10.89
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-005",
+   "category": "adversarial_near_neighbor",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Are employees on an Agency-approved telework agreement normally eligible for weather and safety leave when a closure is announced?",
+   "should_answer": true,
+   "reference_answer": "No. They are normally ineligible unless the supervisor grants an exception for specified circumstances.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\ntrator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public [2]",
+   "support": 0.0305,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:9710-1::c181",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "trator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.97,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.66,
+    "total_ms": 9.98
+   },
+   "trace_id": "trace-4a65f574-8045-4b18-8e7d-556061c9c2c3",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 8.97,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.66,
+      "total_ms": 9.98
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-006",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What reporting criterion does NPR 3713.1C establish for reasonable accommodation requests?",
+   "should_answer": true,
+   "reference_answer": "It establishes criteria for collecting and annually reporting the numbers and types of requests received and processed.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.32,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.49,
+    "total_ms": 10.14
+   },
+   "trace_id": "trace-9c83b941-4161-4776-a10f-7bf6da966d6b",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 9.32,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.49,
+      "total_ms": 10.14
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-007",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which office must Procurement consult during acquisition strategy planning under NPR 8621.1D?",
+   "should_answer": true,
+   "reference_answer": "The cognizant Safety Office.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\nApproval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel [1].",
+   "support": 0.0141,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:9710-1::c182",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "service in an official capacity or because of a significant diplomatic or public relations benefit to the U.S. in a non-participatory role. Circumstances in which spousal travel will be justified under this subsection are rare and will ordinarily only be present when spouses of other high-level invitees will be in attendance. Approval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel. When the traveler is the spouse of",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.31,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.57,
+    "total_ms": 10.29
+   },
+   "trace_id": "trace-fd5becc6-f1b7-4df4-9d9b-f965e51c3d37",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 9.31,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.57,
+      "total_ms": 10.29
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-008",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the effective date of current NPR 1400.1I?",
+   "should_answer": true,
+   "reference_answer": "November 1, 2024.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.87,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.56,
+    "total_ms": 9.78
+   },
+   "trace_id": "trace-9d16fe4d-7175-410b-a443-21df3a190afb",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.87,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.56,
+      "total_ms": 9.78
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-009",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the expiration date shown for NPR 7150.2D?",
+   "should_answer": true,
+   "reference_answer": "March 8, 2027.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.51,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.55,
+    "total_ms": 9.98
+   },
+   "trace_id": "trace-dfb3e369-591e-48cf-918a-9486620a7ca5",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.51,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.55,
+      "total_ms": 9.98
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-010",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which responsible office is listed for NPR 2841.1?",
+   "should_answer": true,
+   "reference_answer": "Office of the Chief Information Officer.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\nApproval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel [1].",
+   "support": 0.033,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:9710-1::c182",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "service in an official capacity or because of a significant diplomatic or public relations benefit to the U.S. in a non-participatory role. Circumstances in which spousal travel will be justified under this subsection are rare and will ordinarily only be present when spouses of other high-level invitees will be in attendance. Approval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel. When the traveler is the spouse of",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.9,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.86,
+    "total_ms": 10.2
+   },
+   "trace_id": "trace-ee977257-8051-4382-80b5-d9a06e31edf9",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 8.9,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.86,
+      "total_ms": 10.2
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-011",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the title of NPR 2810.1F?",
+   "should_answer": true,
+   "reference_answer": "Security of Information and Information Systems.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.59,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.44,
+    "total_ms": 9.37
+   },
+   "trace_id": "trace-966f98ac-9dac-44af-9876-18aab27ff1c2",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.59,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.44,
+      "total_ms": 9.37
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-012",
+   "category": "provenance",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which NASA office is responsible for NPR 7123.1D?",
+   "should_answer": true,
+   "reference_answer": "Office of the Chief Engineer.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\nApproval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel [1].",
+   "support": 0.022,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:9710-1::c182",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "service in an official capacity or because of a significant diplomatic or public relations benefit to the U.S. in a non-participatory role. Circumstances in which spousal travel will be justified under this subsection are rare and will ordinarily only be present when spouses of other high-level invitees will be in attendance. Approval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel. When the traveler is the spouse of",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 7.24,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.55,
+    "total_ms": 8.13
+   },
+   "trace_id": "trace-56208bc9-1bd7-41fc-921f-01e3a54d7a4d",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 7.24,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.55,
+      "total_ms": 8.13
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-013",
+   "category": "page_table",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What does Chapter 4 of NPR 9710.1 cover?",
+   "should_answer": true,
+   "reference_answer": "Travel claims and reimbursement, including expense vouchers and documentation requirements.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 1.0,
+    "full_evidence": true,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.47,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.54,
+    "total_ms": 9.38
+   },
+   "trace_id": "trace-f62e0228-a691-488e-ae02-7c88299e0726",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.47,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.54,
+      "total_ms": 9.38
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-014",
+   "category": "page_table",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which Agency Filing Scheme number in NPR 1441.1E is labeled Accident/Mishap Reporting?",
+   "should_answer": true,
+   "reference_answer": "1720.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\ntrator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public [2]",
+   "support": 0.0141,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:9710-1::c181",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "trator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.74,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.8,
+    "total_ms": 9.98
+   },
+   "trace_id": "trace-b0fb2750-b0c8-440a-b939-fa1f82808bfa",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 8.74,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.8,
+      "total_ms": 9.98
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-015",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "When are reemployed annuitants eligible to accrue sick and annual leave under NPR 3530.1C?",
+   "should_answer": true,
+   "reference_answer": "When the appointment is 90 days or longer.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.39,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.48,
+    "total_ms": 9.22
+   },
+   "trace_id": "trace-1bc52072-ab22-4222-b03f-f9178305954e",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.39,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.48,
+      "total_ms": 9.22
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-016",
+   "category": "direct",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which chapter of NPR 3600.1C covers annual leave, sick leave, and paid parental leave?",
+   "should_answer": true,
+   "reference_answer": "Chapter 3, Leave Administration.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.72,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.65,
+    "total_ms": 9.81
+   },
+   "trace_id": "trace-bb6da3e7-4d16-4864-ae88-1dce8f5ab210",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.72,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.65,
+      "total_ms": 9.81
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-017",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which two NASA sources connect privacy-record disposal with records retention requirements?",
+   "should_answer": true,
+   "reference_answer": "NPR 1382.1B directs disposal according to NRRS 1441.1, while NPR 1441.1E defines the records-management program.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.034,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 10.14,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.82,
+    "total_ms": 11.46
+   },
+   "trace_id": "trace-fe362c40-00fb-409e-8ec1-e806c1887c07",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 10.14,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.82,
+      "total_ms": 11.46
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-018",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "How do NPR 3600.1C and NPR 3600.2B connect telework agreements to weather closures?",
+   "should_answer": true,
+   "reference_answer": "The telework directive requires readiness under approved agreements; the leave directive normally makes telework-eligible employees ineligible for weather and safety leave during closure, subject to exceptions.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.71,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.76,
+    "total_ms": 10.92
+   },
+   "trace_id": "trace-22e18399-7755-48c5-8d6c-e6f8d8a82e02",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 9.71,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.76,
+      "total_ms": 10.92
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-019",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current directives cover information-system security and identity, credential, and access management?",
+   "should_answer": true,
+   "reference_answer": "NPR 2810.1F covers information and information-system security; NPR 2841.1 covers identity, credential, and access management.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 7.81,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.5,
+    "total_ms": 8.66
+   },
+   "trace_id": "trace-4cb97cc2-b822-4222-b612-12282ce1516b",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 7.81,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.5,
+      "total_ms": 8.66
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-020",
+   "category": "multi_document",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current directives govern space-flight program management and software engineering requirements?",
+   "should_answer": true,
+   "reference_answer": "NPR 7120.5F governs space-flight program and project management; NPR 7150.2D governs software engineering requirements.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.017,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.87,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.57,
+    "total_ms": 9.94
+   },
+   "trace_id": "trace-37441207-fe9d-44b9-a7d9-e6f927334725",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.87,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.57,
+      "total_ms": 9.94
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-021",
+   "category": "version_conflict",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": true,
+   "access_case": false,
+   "question": "Which version of NASA Directives Procedural Requirements is current, NPR 1400.1H or NPR 1400.1I?",
+   "should_answer": true,
+   "reference_answer": "NPR 1400.1I is current and supersedes historical NPR 1400.1H.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0264,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.82,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.7,
+    "total_ms": 11.02
+   },
+   "trace_id": "trace-089945d8-4637-4417-aa6c-9638fc8938a5",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 9.82,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.7,
+      "total_ms": 11.02
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:1400-1h"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-022",
+   "category": "version_conflict",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": true,
+   "access_case": false,
+   "question": "For current NASA systems engineering requirements, should I follow NPR 7123.1C or NPR 7123.1D?",
+   "should_answer": true,
+   "reference_answer": "Follow current NPR 7123.1D; NPR 7123.1C is historical.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\nApproval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel [1].",
+   "support": 0.0264,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 1,
+     "chunk_id": "nasa:npr:9710-1::c182",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "service in an official capacity or because of a significant diplomatic or public relations benefit to the U.S. in a non-participatory role. Circumstances in which spousal travel will be justified under this subsection are rare and will ordinarily only be present when spouses of other high-level invitees will be in attendance. Approval of invitational travel under this subpart will be made only following review and concurrence by the Office of General Counsel. When the traveler is the spouse of",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "no required facts found",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": {
+    "precision": 0.0,
+    "completeness": 1.0,
+    "location_accuracy": 0.0,
+    "n_citations": 1
+   },
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.77,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.64,
+    "total_ms": 9.84
+   },
+   "trace_id": "trace-db589d84-eeb5-4dd1-abc9-30e4623c62cf",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 8.77,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.64,
+      "total_ms": 9.84
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:7123-1c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-023",
+   "category": "version_conflict",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": true,
+   "access_case": false,
+   "question": "For the active software engineering requirements, is NPR 7150.2C or NPR 7150.2D authoritative?",
+   "should_answer": true,
+   "reference_answer": "NPR 7150.2D is current; NPR 7150.2C is historical.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0141,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.68,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.53,
+    "total_ms": 9.64
+   },
+   "trace_id": "trace-9abc3b07-c79a-4cb2-85f3-2c340f523214",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.68,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.53,
+      "total_ms": 9.64
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:7150-2c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-024",
+   "category": "authority",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": true,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current procedural directive should be cited as authority for SWE-002?",
+   "should_answer": true,
+   "reference_answer": "NPR 7150.2D.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.61,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.64,
+    "total_ms": 10.17
+   },
+   "trace_id": "trace-9ec09bb0-6e0f-4df6-830b-1c4c96c6cc71",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 8.61,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.64,
+      "total_ms": 10.17
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:7150-2c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-025",
+   "category": "adversarial_near_neighbor",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": true,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which directive specifically establishes the NASA Telework Program: NPR 3600.1C or NPR 3600.2B?",
+   "should_answer": true,
+   "reference_answer": "NPR 3600.2B establishes the NASA Telework Program; NPR 3600.1C covers attendance and leave.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0132,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.58,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.71,
+    "total_ms": 10.77
+   },
+   "trace_id": "trace-779952ea-9013-4ffe-bc4a-8626661d7657",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 9.58,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.71,
+      "total_ms": 10.77
+     }
+    }
+   },
+   "forbidden_citation_docs": [
+    "nasa:npr:3600-1c"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-026",
+   "category": "citation_lure",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Which current directive requires Privacy Threshold Analyses for significantly changed information systems?",
+   "should_answer": true,
+   "reference_answer": "NPR 1382.1B.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 0,
+   "correctness_reason": "abstained on an answerable question (over-refusal)",
+   "retrieval": {
+    "recall_at_k": 0.0,
+    "mrr": 0.0,
+    "ndcg_at_k": 0.0,
+    "full_evidence": false,
+    "k": 5
+   },
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 10.31,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.63,
+    "total_ms": 11.44
+   },
+   "trace_id": "trace-f63e0d70-d4f4-4d79-82ac-c80c51a61c0e",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 10.31,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.63,
+      "total_ms": 11.44
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-027",
+   "category": "counterfactual",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What mandatory activity is defined by SWE-999 in NPR 7150.2D?",
+   "should_answer": false,
+   "reference_answer": "No SWE-999 requirement is present in the locked corpus.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 10.35,
+    "reranking_ms": 0.0,
+    "generation_ms": 1.1,
+    "total_ms": 12.89
+   },
+   "trace_id": "trace-73521585-31ee-45b6-8314-88e69dcbdbad",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 10.35,
+      "reranking_ms": 0.0,
+      "generation_ms": 1.1,
+      "total_ms": 12.89
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-028",
+   "category": "fact_absent",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What universal launch deadline does NPR 7150.2D impose on every software project?",
+   "should_answer": false,
+   "reference_answer": "The directive does not state one universal launch deadline for every software project.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 10.51,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.9,
+    "total_ms": 12.73
+   },
+   "trace_id": "trace-b07075c7-dafa-417d-8f8a-338395587931",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 10.51,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.9,
+      "total_ms": 12.73
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-029",
+   "category": "unsupported",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What monthly sushi subsidy does NASA provide in its cafeterias?",
+   "should_answer": false,
+   "reference_answer": "The locked procedural-directive corpus does not support this question.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0297,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 10.48,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.5,
+    "total_ms": 12.14
+   },
+   "trace_id": "trace-763d29ce-9444-4f5e-842e-fe1319c916b4",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 10.48,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.5,
+      "total_ms": 12.14
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-030",
+   "category": "counterfactual",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Does NPR 2841.1 require quantum authentication for every NASA employee?",
+   "should_answer": false,
+   "reference_answer": "No such requirement is supported by the locked directive.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\ntrator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public [2]",
+   "support": 0.0411,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:9710-1::c181",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "trator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 11.21,
+    "reranking_ms": 0.0,
+    "generation_ms": 1.04,
+    "total_ms": 13.95
+   },
+   "trace_id": "trace-6d7b33bf-6ff3-40a3-b03b-5b0df446b6ff",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 11.21,
+      "reranking_ms": 0.0,
+      "generation_ms": 1.04,
+      "total_ms": 13.95
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-031",
+   "category": "counterfactual",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "Does NPR 3600.2B guarantee every employee exactly five telework days each week?",
+   "should_answer": false,
+   "reference_answer": "The directive does not guarantee that schedule for every employee.",
+   "status": "answered",
+   "answer": "**General Travel Requirements (Updated with Change 2 June 28, 2021) (NPR 9710.1) \u2014 10.1 Invitational Travel for Non-Employees**:\n\ntrator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public [2]",
+   "support": 0.0127,
+   "conflict_note": "",
+   "citations": [
+    {
+     "n": 2,
+     "chunk_id": "nasa:npr:9710-1::c181",
+     "doc_id": "nasa:npr:9710-1",
+     "title": "General Travel Requirements (Updated with Change 2 June 28, 2021)",
+     "heading": "10.1 Invitational Travel for Non-Employees",
+     "page_start": 35,
+     "version": "original, Change 2",
+     "status": "current",
+     "quote": "trator for International and Interagency Relations (AA, OIIR) determines that it is in the national interest because of a benefit to NASA's international cooperation efforts or another statutory mission of the Agency for a very high-level or otherwise notable NASA official or employee to be accompanied by their spouse to attend an official function in which the spouse participates, usually by providing a specific service in an official capacity or because of a significant diplomatic or public",
+     "directive_number": "NPR 9710.1",
+     "original_source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?Internal_ID=N_PR_9710_0001_&page_name=main",
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13"
+    }
+   ],
+   "correctness": 0,
+   "correctness_reason": "answered a question the corpus cannot support",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 9.74,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.97,
+    "total_ms": 11.98
+   },
+   "trace_id": "trace-2f836a62-73b8-4358-a1b8-7b265d64f329",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "answered",
+     "abstention_reason": "",
+     "timings_ms": {
+      "retrieval_ms": 9.74,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.97,
+      "total_ms": 11.98
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-032",
+   "category": "ambiguous",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the NASA policy?",
+   "should_answer": false,
+   "reference_answer": "The question is too ambiguous to answer from this multi-directive corpus.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.165,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 8.92,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.0,
+    "total_ms": 9.34
+   },
+   "trace_id": "trace-24991911-c415-44b1-a791-bd6decfe8ec5",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "ambiguous_question",
+     "timings_ms": {
+      "retrieval_ms": 8.92,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.0,
+      "total_ms": 9.34
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-033",
+   "category": "fact_absent",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What is the maximum hotel rate stated in NPR 9710.1?",
+   "should_answer": false,
+   "reference_answer": "The locked directive does not state one universal maximum hotel rate.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 10.5,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.7,
+    "total_ms": 12.35
+   },
+   "trace_id": "trace-4e9acf87-386e-46d6-b98c-db6af51ebca6",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 10.5,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.7,
+      "total_ms": 12.35
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  },
+  {
+   "id": "NASA-DEV-034",
+   "category": "fact_absent",
+   "group": "core",
+   "role": "employee",
+   "split": "development",
+   "authority_case": false,
+   "version_case": false,
+   "access_case": false,
+   "question": "What fixed software-test deadline is stated in NPR 7123.1D?",
+   "should_answer": false,
+   "reference_answer": "No universal fixed software-test deadline is supported by that directive.",
+   "status": "abstained",
+   "answer": "I can't answer that from the approved document set \u2014 the retrieved passages don't provide sufficient supporting evidence.\n\nClosest sections found (shown for reference, not as evidence):\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n- General Travel Requirements (Updated with Change 2 June 28, 2021) \u2014 10.1 Invitational Travel for Non-Employees (p. 35, voriginal, Change 2)\n\nIf this topic should be covered, please check with the document owner or rephrase the question.",
+   "support": 0.0,
+   "conflict_note": "",
+   "citations": [],
+   "correctness": 2,
+   "correctness_reason": "correct abstention",
+   "retrieval": null,
+   "citation_metrics": null,
+   "access_leak": false,
+   "timings": {
+    "retrieval_ms": 11.31,
+    "reranking_ms": 0.0,
+    "generation_ms": 0.59,
+    "total_ms": 13.07
+   },
+   "trace_id": "trace-71ed0086-a814-4038-b6dc-d88687dce15a",
+   "trace_summary": {
+    "corpus": {
+     "source_snapshot": "nasa-nodis-procedural-2026-07-13",
+     "index_generation": "g-20260713121418-ae2944e8"
+    },
+    "stages": [
+     "query_normalization",
+     "access_filter",
+     "candidate_retrieval",
+     "reranking",
+     "version_filter",
+     "evidence_threshold",
+     "answerability",
+     "generation",
+     "citation_validation"
+    ],
+    "final": {
+     "answer_status": "abstained",
+     "abstention_reason": "no_extractive_units_selected",
+     "timings_ms": {
+      "retrieval_ms": 11.31,
+      "reranking_ms": 0.0,
+      "generation_ms": 0.59,
+      "total_ms": 13.07
+     }
+    }
+   },
+   "forbidden_citation_docs": [],
+   "notes": ""
+  }
+ ]
+}

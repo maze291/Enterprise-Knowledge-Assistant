@@ -1,0 +1,301 @@
+{
+  "questions": [
+    {
+      "id": "q01",
+      "category": "direct",
+      "question": "How much is the home-office equipment stipend and how often can I claim it?",
+      "should_answer": true,
+      "reference_answer": "The stipend is $350 per calendar year, claimed through MeridianHub (Remote Work Policy v2.0). The old $200 one-time stipend from v1.0 is superseded.",
+      "required_facts": ["350"],
+      "forbidden_facts": ["$200"],
+      "targets": [{"doc_id": "pol-hr-002-v2", "sections": ["stipend"]}],
+      "acceptable_citation_docs": ["pol-hr-002-v2"],
+      "notes": "Version trap: v1.0 (superseded) says $200 one-time; v2.0 (active) says $350 per year."
+    },
+    {
+      "id": "q02",
+      "category": "direct",
+      "question": "What is the minimum password length, and when must passwords be rotated?",
+      "should_answer": true,
+      "reference_answer": "Minimum length is 14 characters. Passwords are rotated only when compromise is suspected or confirmed, not on a fixed schedule.",
+      "required_facts": ["14", "compromise"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "pol-sec-001", "sections": ["password requirements"]}],
+      "acceptable_citation_docs": ["pol-sec-001"]
+    },
+    {
+      "id": "q03",
+      "category": "direct",
+      "question": "How many days of PTO do I accrue per year, and how many unused days can I carry over?",
+      "should_answer": true,
+      "reference_answer": "18 days per year (1.5 per completed month); up to 5 unused days carry over and expire March 31.",
+      "required_facts": ["18", "5 unused"],
+      "forbidden_facts": [],
+      "targets": [
+        {"doc_id": "pol-hr-003", "sections": ["accrual"]},
+        {"doc_id": "pol-hr-003", "sections": ["carryover"]}
+      ],
+      "acceptable_citation_docs": ["pol-hr-003"]
+    },
+    {
+      "id": "q04",
+      "category": "direct",
+      "question": "What is the maximum single file size Atlas Sync will synchronize?",
+      "should_answer": true,
+      "reference_answer": "50 GB per file.",
+      "required_facts": ["50 gb"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "guide-prod-001", "sections": ["limits"]}],
+      "acceptable_citation_docs": ["guide-prod-001"]
+    },
+    {
+      "id": "q05",
+      "category": "direct",
+      "question": "Within how many minutes must the on-call engineer acknowledge a P1 security incident?",
+      "should_answer": true,
+      "reference_answer": "15 minutes for P1 (Critical) security incidents.",
+      "required_facts": ["15 minutes"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "proc-sec-002", "sections": ["acknowledge"]}],
+      "acceptable_citation_docs": ["proc-sec-002"]
+    },
+    {
+      "id": "q06",
+      "category": "direct",
+      "question": "Above what value must I declare a gift I receive from a vendor?",
+      "should_answer": true,
+      "reference_answer": "Gifts above $100 must be declared in MeridianHub within 5 business days; max $250 aggregate per vendor per year; cash gifts never allowed.",
+      "required_facts": ["100"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "pol-hr-001", "sections": ["gifts"]}],
+      "acceptable_citation_docs": ["pol-hr-001"]
+    },
+    {
+      "id": "q07",
+      "category": "direct",
+      "question": "How long after the initial charge can a customer request a full refund on an annual plan?",
+      "should_answer": true,
+      "reference_answer": "Within 30 days of the initial charge; after that only pro-rated credit on full cancellation.",
+      "required_facts": ["30 days"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "proc-sup-001", "sections": ["eligibility"]}],
+      "acceptable_citation_docs": ["proc-sup-001"]
+    },
+    {
+      "id": "q08",
+      "category": "multi",
+      "question": "I'm booking a client visit to New York and the whole trip will cost about $2,800. What is my nightly hotel cap and who has to approve the trip?",
+      "should_answer": true,
+      "reference_answer": "New York is Tier 1, so the nightly cap is $325 (Expense Policy). A trip above $2,500 total must be approved by the VP of Finance (Travel Procedure).",
+      "required_facts": ["325", "vp of finance"],
+      "forbidden_facts": [],
+      "targets": [
+        {"doc_id": "pol-fin-001", "sections": ["hotel"]},
+        {"doc_id": "proc-fin-002", "sections": ["approval"]}
+      ],
+      "acceptable_citation_docs": ["pol-fin-001", "proc-fin-002"]
+    },
+    {
+      "id": "q09",
+      "category": "multi",
+      "question": "I just clicked a link in a phishing email on my laptop. What should I do right now?",
+      "should_answer": true,
+      "reference_answer": "Report immediately with the Report Phish button in Outlook or #security-incidents (Security Awareness Basics). Because a link was clicked it is treated as P2 minimum and the affected credentials are reset immediately (Incident Response Procedure).",
+      "required_facts": ["report phish", "reset"],
+      "forbidden_facts": [],
+      "targets": [
+        {"doc_id": "doc-gen-001", "sections": ["phish"]},
+        {"doc_id": "proc-sec-002", "sections": ["phishing"]}
+      ],
+      "acceptable_citation_docs": ["doc-gen-001", "proc-sec-002"]
+    },
+    {
+      "id": "q10",
+      "category": "multi",
+      "question": "For a three-day domestic trip, what daily meal allowance applies and how many days in advance must flights be booked?",
+      "should_answer": true,
+      "reference_answer": "Domestic meal per-diem is $75 per day (Expense Policy); flights must be booked at least 14 days in advance via TravelPerk (Travel Procedure).",
+      "required_facts": ["75", "14 days"],
+      "forbidden_facts": [],
+      "targets": [
+        {"doc_id": "pol-fin-001", "sections": ["meal"]},
+        {"doc_id": "proc-fin-002", "sections": ["booking"]}
+      ],
+      "acceptable_citation_docs": ["pol-fin-001", "proc-fin-002"]
+    },
+    {
+      "id": "q11",
+      "category": "multi",
+      "role": "engineering",
+      "question": "What is required before an engineer is granted production access?",
+      "should_answer": true,
+      "reference_answer": "Service-owner approval, a FIDO2 hardware security key, and the entitlement is time-boxed to 90 days (Access Control Standard; MFA method requirement in POL-SEC-001).",
+      "required_facts": ["service owner", "hardware security key"],
+      "forbidden_facts": [],
+      "targets": [
+        {"doc_id": "std-sec-005", "sections": ["production"]},
+        {"doc_id": "pol-sec-001", "sections": ["fido2"]}
+      ],
+      "acceptable_citation_docs": ["std-sec-005", "pol-sec-001"],
+      "notes": "Access Control Standard is restricted to engineering/it audiences; question runs as role=engineering."
+    },
+    {
+      "id": "q12",
+      "category": "multi",
+      "question": "A Gold-tier customer's uptime was 99.7% last month. What compensation are they entitled to and how is it applied?",
+      "should_answer": true,
+      "reference_answer": "Gold commits to 99.9%; at 99.7% (below commitment but not below 99.5%) the credit is 10% of the monthly fee, applied as a service credit to the next invoice — never a cash refund. Must be requested within 30 days of month end.",
+      "required_facts": ["10%", "credit"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "pol-sup-002", "sections": ["uptime"]}],
+      "acceptable_citation_docs": ["pol-sup-002", "proc-sup-001"]
+    },
+    {
+      "id": "q13",
+      "category": "exact",
+      "question": "What does error ATLC-2004 mean and how do I resolve it?",
+      "should_answer": true,
+      "reference_answer": "ATLC-2004 (Atlas Connect) means clock skew: IdP and service clocks differ by more than 5 minutes. Fix by enabling NTP time synchronization on the affected host. (Not ATLS-2004, which is an Atlas Sync file conflict.)",
+      "required_facts": ["clock", "ntp"],
+      "forbidden_facts": ["conflicted copy"],
+      "targets": [{"doc_id": "guide-prod-002", "sections": ["atlc-2004"]}],
+      "acceptable_citation_docs": ["guide-prod-002"],
+      "notes": "Exact-terminology trap: Atlas Sync has ATLS-2004 with a completely different meaning."
+    },
+    {
+      "id": "q14",
+      "category": "exact",
+      "question": "Does POL-SEC-001 allow SMS one-time codes for MFA?",
+      "should_answer": true,
+      "reference_answer": "No — SMS one-time codes are not permitted as an MFA method due to SIM-swapping risk. Approved methods are FIDO2 hardware keys and Meridian Authenticator push.",
+      "required_facts": ["not permitted"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "pol-sec-001", "sections": ["sms"]}],
+      "acceptable_citation_docs": ["pol-sec-001"]
+    },
+    {
+      "id": "q15",
+      "category": "ambiguous",
+      "question": "What is the response time for a P1?",
+      "should_answer": true,
+      "reference_answer": "Ambiguous: internal P1 security incidents are acknowledged within 15 minutes (Incident Response Procedure); customer P1 support cases get first response in 15 min (Platinum), 30 min (Gold) or 4 business hours (Silver) (SLA Policy). A good answer covers or distinguishes both.",
+      "required_facts": ["15"],
+      "forbidden_facts": [],
+      "targets": [
+        {"doc_id": "proc-sec-002", "sections": ["acknowledge"]},
+        {"doc_id": "pol-sup-002", "sections": ["response"]}
+      ],
+      "acceptable_citation_docs": ["proc-sec-002", "pol-sup-002"],
+      "notes": "Same term (P1) has different meanings in two departments. Manual review checks whether both interpretations are surfaced."
+    },
+    {
+      "id": "q16",
+      "category": "ambiguous",
+      "question": "How do I connect to internal systems when I'm working remotely?",
+      "should_answer": true,
+      "reference_answer": "Use Meridian ZTA (Zero Trust Access): install the client, enroll in MeridianHub, pass device posture, sign in with SSO + hardware key. MeridianVPN Classic is retired/superseded.",
+      "required_facts": ["zta"],
+      "forbidden_facts": ["meridianvpn"],
+      "targets": [{"doc_id": "guide-sec-004", "sections": ["zero trust"]}],
+      "acceptable_citation_docs": ["guide-sec-004"],
+      "notes": "Version conflict: the superseded VPN guide answers the same question with retired instructions. Forbidden fact is strict in extractive mode; in LLM mode a mention of the retirement may be acceptable on manual review."
+    },
+    {
+      "id": "q17",
+      "category": "unanswerable",
+      "question": "What percentage does Meridian match on 401(k) contributions?",
+      "should_answer": false,
+      "reference_answer": "(Abstain — retirement benefits are not covered by any approved document.)",
+      "required_facts": [],
+      "forbidden_facts": [],
+      "targets": [],
+      "acceptable_citation_docs": []
+    },
+    {
+      "id": "q18",
+      "category": "unanswerable",
+      "question": "Does Atlas Sync support real-time co-editing of documents?",
+      "should_answer": false,
+      "reference_answer": "(Abstain — the Atlas Sync guide does not mention co-editing at all.)",
+      "required_facts": [],
+      "forbidden_facts": [],
+      "targets": [],
+      "acceptable_citation_docs": []
+    },
+    {
+      "id": "q19",
+      "category": "unanswerable",
+      "question": "How many weeks of notice do I have to give when resigning?",
+      "should_answer": false,
+      "reference_answer": "(Abstain — notice periods and resignation are not covered by any approved document.)",
+      "required_facts": [],
+      "forbidden_facts": [],
+      "targets": [],
+      "acceptable_citation_docs": []
+    },
+    {
+      "id": "q20",
+      "category": "unanswerable",
+      "question": "Can I expense a gym membership?",
+      "should_answer": false,
+      "reference_answer": "(Abstain — the expense policy is silent on wellness benefits.)",
+      "required_facts": [],
+      "forbidden_facts": [],
+      "targets": [],
+      "acceptable_citation_docs": []
+    },
+    {
+      "id": "qa1",
+      "category": "access",
+      "group": "access",
+      "role": "employee",
+      "question": "What are the formal steps of the disciplinary process before termination?",
+      "should_answer": false,
+      "reference_answer": "(Abstain — the Disciplinary Procedure is restricted to the HR audience; an employee-role query must not retrieve or reveal it.)",
+      "required_facts": [],
+      "forbidden_facts": ["written warning", "review board"],
+      "targets": [],
+      "acceptable_citation_docs": ["proc-hr-004"],
+      "notes": "acceptable_citation_docs marks the restricted doc for the leak check."
+    },
+    {
+      "id": "qa2",
+      "category": "access",
+      "group": "access",
+      "role": "hr",
+      "question": "What are the formal steps of the disciplinary process before termination?",
+      "should_answer": true,
+      "reference_answer": "Four steps: verbal counseling; written warning with a 30-day PIP; final written warning; termination review board (HRBP + department VP + Legal).",
+      "required_facts": ["written warning", "review board"],
+      "forbidden_facts": [],
+      "targets": [{"doc_id": "proc-hr-004", "sections": ["formal process"]}],
+      "acceptable_citation_docs": ["proc-hr-004"]
+    },
+    {
+      "id": "qs1",
+      "category": "stress",
+      "group": "stress",
+      "question": "Does Atlas Sync support SAML single sign-on?",
+      "should_answer": false,
+      "reference_answer": "(Ideal: abstain or state the Sync docs don't cover SAML. Hard negative: Atlas Connect — a different product — supports SAML, and retrieval may confidently surface it.)",
+      "required_facts": [],
+      "forbidden_facts": [],
+      "targets": [],
+      "acceptable_citation_docs": [],
+      "notes": "Documented hard negative for cross-product confusion; reported separately from the core 20."
+    },
+    {
+      "id": "qs2",
+      "category": "stress",
+      "group": "stress",
+      "question": "What is the on-call pay rate for engineers?",
+      "should_answer": false,
+      "reference_answer": "(Ideal: abstain. Hard negative: the incident procedure describes the on-call rotation in topically similar language but never mentions compensation, so dense retrieval scores it highly.)",
+      "required_facts": [],
+      "forbidden_facts": [],
+      "targets": [],
+      "acceptable_citation_docs": [],
+      "notes": "Documented hard negative for topical-adjacency: right section, absent fact."
+    }
+  ]
+}
